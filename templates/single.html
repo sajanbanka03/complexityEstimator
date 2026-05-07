@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complexity Estimator - BUSLA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); min-height: 100vh; }
+
+        /* JIRA Status */
+        .jira-status { font-size: 0.75rem; padding: 5px 12px; border-radius: 20px; font-weight: 500; }
+        .jira-status.connected { background: #d1e7dd; color: #0f5132; }
+        .jira-status.disconnected { background: #f8d7da; color: #842029; }
+
+        /* Mode Tabs - Modern Toggle */
+        .mode-toggle {
+            display: flex;
+            background: #e9ecef;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+        .mode-toggle .nav-link {
+            flex: 1;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            color: #6c757d;
+        }
+        .mode-toggle .nav-link.active {
+            background: white;
+            color: #0d6efd;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .mode-toggle .nav-link:not(.active):hover {
+            color: #0d6efd;
+            background: rgba(255,255,255,0.5);
+        }
+        .tab-content { padding-top: 0; }
+
+        /* Form Sections */
+        .form-section { background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; border: 1px solid #e9ecef; }
+        .form-section-title { font-weight: 600; margin-bottom: 16px; color: #333; font-size: 0.95rem; }
+        .form-label { font-weight: 500; color: #495057; font-size: 0.9rem; margin-bottom: 6px; }
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 1.5px solid #dee2e6;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13,110,253,0.1);
+        }
+
+        /* File Upload */
+        .file-upload-zone {
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafbfc;
+        }
+        .file-upload-zone:hover { border-color: #0d6efd; background: #f0f7ff; }
+        .file-upload-zone.has-file { border-color: #198754; background: #d1e7dd; }
+
+        /* Primary Button */
+        .btn-estimate {
+            background: linear-gradient(135deg, #8B1538 0%, #a91d47 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139,21,56,0.3);
+        }
+        .btn-estimate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,21,56,0.4);
+        }
+
+        /* Cards */
+        .main-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .main-card .card-header {
+            background: linear-gradient(135deg, #8B1538 0%, #a91d47 100%);
+            border: none;
+            padding: 18px 24px;
+        }
+        .main-card .card-body { padding: 24px; }
+
+        /* Results Panel */
+        .result-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .result-box {
+            background: white;
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s;
+        }
+        .result-box:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .result-box h3 { font-size: 1.8rem; margin: 0 0 4px; color: #8B1538; font-weight: 700; }
+        .result-box small { color: #6c757d; font-size: 0.8rem; }
+
+        /* Story List */
+        .story-list { max-height: 400px; overflow-y: auto; }
+        .story-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        .story-item:hover { border-color: #0d6efd; background: #f8f9ff; }
+        .badge-category { font-size: 0.7rem; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .result-summary { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Placeholder */
+        .placeholder-panel {
+            background: white;
+            border-radius: 16px;
+            padding: 60px 40px;
+            text-align: center;
+            border: 2px dashed #dee2e6;
+        }
+        .placeholder-panel .icon { font-size: 4rem; color: #dee2e6; margin-bottom: 16px; }
+
+        /* Progress Overlay */
+        .progress-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+        .progress-card { background: white; border-radius: 20px; padding: 36px 44px; max-width: 500px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .progress-spinner { width: 56px; height: 56px; border: 4px solid #e9ecef; border-top-color: #8B1538; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .progress-status { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: #333; }
+        .progress-detail { font-size: 0.9rem; color: #6c757d; margin-bottom: 10px; }
+        .progress-steps { text-align: left; max-height: 150px; overflow-y: auto; background: #f8f9fa; border-radius: 10px; padding: 12px 16px; margin-top: 16px; font-size: 0.8rem; }
+        .progress-step { padding: 5px 0; border-bottom: 1px solid #e9ecef; }
+        .progress-step:last-child { border-bottom: none; }
+        .progress-step.done { color: #198754; }
+        .progress-step.active { color: #8B1538; font-weight: 600; }
+        .progress-timer { font-size: 0.8rem; color: #adb5bd; margin-top: 12px; }
+        .progress-cancel { margin-top: 16px; }
+
+        /* Results Cards */
+        .results-card { border: none; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; margin-bottom: 20px; }
+        .results-card .card-header { background: linear-gradient(135deg, #198754, #20c997); border: none; padding: 16px 20px; }
+        .info-card .card-header { background: linear-gradient(135deg, #0dcaf0, #20c997); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-calculator-fill me-2"></i>
+                <span>BUSLA</span> Complexity Estimator
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="/single">Estimate</a>
+                <a class="nav-link" href="/upload">Upload</a>
+                <a class="nav-link" href="/login"><i class="bi bi-gear"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- Left Panel - Input -->
+            <div class="col-lg-5">
+                <div class="card main-card">
+                    <div class="card-header text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-clipboard-data me-2"></i>Estimate Complexity</h5>
+                        <span id="jiraStatus" class="jira-status disconnected">
+                            <i class="bi bi-cloud-slash me-1"></i>JIRA Offline
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <!-- Mode Selection - Modern Toggle -->
+                        <div class="mode-toggle" id="modeTab" role="tablist">
+                            <button class="nav-link active" id="jira-mode-tab" data-bs-toggle="pill" data-bs-target="#jira-mode" type="button">
+                                <i class="bi bi-cloud-download me-2"></i>Fetch from JIRA
+                            </button>
+                            <button class="nav-link" id="manual-mode-tab" data-bs-toggle="pill" data-bs-target="#manual-mode" type="button">
+                                <i class="bi bi-pencil-square me-2"></i>Manual Entry
+                            </button>
+                        </div>
+
+                        <div class="tab-content" id="modeTabContent">
+                            <!-- JIRA Mode -->
+                            <div class="tab-pane fade show active" id="jira-mode" role="tabpanel">
+                                <form id="jiraForm">
+                                    <div class="form-section">
+                                        <div class="form-section-title"><i class="bi bi-tag me-2"></i>Ticket Details</div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Ticket Type <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="jiraTicketType" required>
+                                                <option value="" disabled selected>-- Select Type --</option>
+                                                <option value="initiative">🎯 Initiative</option>
+                                                <option value="feature">📦 Feature</option>
+                                                <option value="epic">📚 Epic</option>
+                                                <option value="story">📝 Story</option>
+                                                <option value="bug">🐛 Bug</option>
+                                                <option value="task">✅ Task</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-0">
+                                            <label class="form-label">JIRA ID <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="jiraId" placeholder="e.g., WEBMOBPFM-417" style="text-transform: uppercase;" required>
+                                            <small class="text-muted mt-1 d-block"><i class="bi bi-info-circle me-1"></i>Enter the JIRA ticket ID to fetch details automatically</small>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-estimate w-100" id="jiraSubmitBtn">
+                                        <i class="bi bi-lightning-charge me-2"></i>Fetch & Estimate
+                                    </button>
+
+                                    <div class="text-center mt-3">
+                                        <a href="/login" class="small text-muted text-decoration-none"><i class="bi bi-gear me-1"></i>Configure JIRA Connection</a>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Manual Mode -->
+                            <div class="tab-pane fade" id="manual-mode" role="tabpanel">
+                                <form id="manualForm">
+                                    <div class="form-section">
+                                        <div class="form-section-title"><i class="bi bi-tag me-2"></i>Ticket Details</div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Ticket Type <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="manualTicketType" required>
+                                                <option value="" disabled selected>-- Select Type --</option>
+                                                <option value="initiative">🎯 Initiative</option>
+                                                <option value="feature">📦 Feature</option>
+                                                <option value="epic">📚 Epic</option>
+                                                <option value="story">📝 Story</option>
+                                                <option value="bug">🐛 Bug</option>
+                                                <option value="task">✅ Task</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-0">
+                                            <label class="form-label">Title / JIRA ID <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="manualTitle" placeholder="e.g., OSA-142: Add new payment method" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section">
+                                        <div class="form-section-title"><i class="bi bi-file-text me-2"></i>Description</div>
+
+                                        <div class="mb-3">
+                                            <textarea class="form-control" id="manualDescription" rows="6" placeholder="Paste the ticket description here..."></textarea>
+                                        </div>
+
+                                        <div class="mb-0">
+                                            <label class="form-label small text-muted">Or upload a document</label>
+                                            <div class="file-upload-zone" id="fileUploadZone">
+                                                <i class="bi bi-cloud-arrow-up text-muted" style="font-size: 1.5rem;"></i>
+                                                <p class="mb-0 small text-muted mt-2">Drop file or click to upload<br><span class="text-muted" style="font-size: 0.75rem;">(.docx, .txt, .pdf)</span></p>
+                                                <input type="file" id="fileInput" style="display: none;" accept=".docx,.doc,.txt,.pdf,.md">
+                                            </div>
+                                            <div id="fileInfo" class="mt-2 small text-success" style="display: none;">
+                                                <i class="bi bi-file-check me-1"></i><span id="fileName"></span>
+                                                <button type="button" class="btn btn-sm btn-link text-danger p-0 ms-2" id="clearFile">Remove</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-estimate w-100" id="manualSubmitBtn">
+                                        <i class="bi bi-calculator me-2"></i>Estimate Complexity
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Results -->
+            <div class="col-lg-7">
+                <div id="resultsPanel" style="display: none;">
+                    <!-- Summary Card -->
+                    <div class="card results-card">
+                        <div class="card-header text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Estimation Results</h5>
+                            <span id="resultType" class="badge bg-light text-dark">-</span>
+                        </div>
+                        <div class="card-body" style="background: #f8f9fa;">
+                            <div class="result-summary mb-4">
+                                <div class="result-box">
+                                    <h3 id="totalSP">-</h3>
+                                    <small>Story Points</small>
+                                </div>
+                                <div class="result-box">
+                                    <h3 id="totalDays">-</h3>
+                                    <small>Effort (Days)</small>
+                                </div>
+                                <div class="result-box">
+                                    <h3 id="totalSprints">-</h3>
+                                    <small>Sprints</small>
+                                </div>
+                                <div class="result-box">
+                                    <h3 id="totalCost">-</h3>
+                                    <small>Cost (AED)</small>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6">
+                                    <p class="mb-1"><strong>Confidence:</strong> <span id="confidence" class="badge bg-info">-</span></p>
+                                </div>
+                                <div class="col-6">
+                                    <p class="mb-1"><strong>Stories:</strong> <span id="storyCount">-</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Effort Breakdown -->
+                    <div class="card results-card">
+                        <div class="card-header" style="background: linear-gradient(135deg, #6c757d, #495057);"><h6 class="mb-0 text-white"><i class="bi bi-pie-chart me-2"></i>Effort Breakdown</h6></div>
+                        <div class="card-body" id="effortBreakdown">-</div>
+                    </div>
+
+                    <!-- Estimation Accuracy Comparison (for JIRA hierarchy) -->
+                    <div class="card results-card info-card" id="comparisonCard" style="display: none;">
+                        <div class="card-header text-white">
+                            <h6 class="mb-0"><i class="bi bi-bar-chart-line me-2"></i>Estimation Accuracy Comparison</h6>
+                        </div>
+                        <div class="card-body" id="comparisonBody">
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <div class="border rounded p-3 text-center">
+                                        <div class="small text-muted">JIRA Estimate (Existing)</div>
+                                        <div class="h3 mb-0 text-secondary" id="compJiraSP">-</div>
+                                        <div class="small">Story Points</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="border rounded p-3 text-center">
+                                        <div class="small text-muted">Our Estimate</div>
+                                        <div class="h3 mb-0 text-primary" id="compOurSP">-</div>
+                                        <div class="small">Story Points</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-between align-items-center p-2 rounded" id="varianceBox" style="background: #f8f9fa;">
+                                        <span><strong>Variance:</strong></span>
+                                        <span id="compVariance" class="h5 mb-0">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="small text-muted mb-2">Accuracy Breakdown:</div>
+                                    <div class="d-flex gap-2 flex-wrap" id="accuracyBreakdown">
+                                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Exact: <span id="compExact">0</span></span>
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-arrow-up me-1"></i>Over: <span id="compOver">0</span></span>
+                                        <span class="badge bg-info"><i class="bi bi-arrow-down me-1"></i>Under: <span id="compUnder">0</span></span>
+                                        <span class="badge bg-secondary"><i class="bi bi-question-circle me-1"></i>No JIRA SP: <span id="compNoSP">0</span></span>
+                                    </div>
+                                    <div class="mt-2">
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" id="progressExact" style="width: 0%"></div>
+                                            <div class="progress-bar bg-warning" id="progressOver" style="width: 0%"></div>
+                                            <div class="progress-bar bg-info" id="progressUnder" style="width: 0%"></div>
+                                        </div>
+                                        <div class="small text-muted mt-1">Match Rate: <strong id="compMatchRate">0%</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stories List (for initiatives) -->
+                    <div class="card results-card" id="storiesCard" style="display: none;">
+                        <div class="card-header d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0d6efd, #6610f2);">
+                            <h6 class="mb-0 text-white"><i class="bi bi-list-task me-2"></i>Generated Stories</h6>
+                            <span class="badge bg-light text-dark" id="storiesCount">0</span>
+                        </div>
+                        <div class="card-body story-list" id="storiesList"></div>
+                    </div>
+                </div>
+
+                <!-- Placeholder -->
+                <div id="placeholder" class="placeholder-panel">
+                    <i class="bi bi-clipboard-data icon"></i>
+                    <h5 class="text-muted mb-2">Ready to Estimate</h5>
+                    <p class="text-muted mb-0">Select a mode, fill in the details, and click Estimate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Overlay -->
+    <div id="progressOverlay" class="progress-overlay" style="display: none;">
+        <div class="progress-card">
+            <div class="progress-spinner"></div>
+            <div class="progress-status" id="progressStatus">Connecting to JIRA...</div>
+            <div class="progress-detail" id="progressDetail">Please wait while we fetch the hierarchy</div>
+            <div class="progress-steps" id="progressSteps">
+                <div class="progress-step active"><i class="bi bi-arrow-right me-2"></i>Starting...</div>
+            </div>
+            <div class="progress-timer" id="progressTimer">Elapsed: 0s</div>
+            <div class="progress-cancel">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="cancelFetch">
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+        // Progress tracking
+        let progressTimer = null;
+        let progressStartTime = null;
+        let abortController = null;
+        const MAX_FETCH_TIME = 180; // 3 minutes timeout
+
+        function showProgress(status, detail) {
+            document.getElementById('progressOverlay').style.display = 'flex';
+            document.getElementById('progressStatus').textContent = status;
+            document.getElementById('progressDetail').textContent = detail;
+            progressStartTime = Date.now();
+            updateProgressTimer();
+            progressTimer = setInterval(updateProgressTimer, 1000);
+        }
+
+        function updateProgressTimer() {
+            const elapsed = Math.floor((Date.now() - progressStartTime) / 1000);
+            document.getElementById('progressTimer').textContent = `Elapsed: ${elapsed}s`;
+
+            // Timeout warning
+            if (elapsed >= MAX_FETCH_TIME) {
+                // Abort the fetch request
+                if (abortController) {
+                    abortController.abort();
+                }
+                // Reset everything
+                resetUIState();
+                alert('Request timed out after 3 minutes. The initiative may have too many items or JIRA is slow. Try again or use Manual Entry.');
+            }
+        }
+
+        function resetUIState() {
+            // Hide progress overlay
+            hideProgress();
+
+            // Reset JIRA form button
+            const jiraBtn = document.getElementById('jiraSubmitBtn');
+            if (jiraBtn) {
+                jiraBtn.disabled = false;
+                jiraBtn.innerHTML = '<i class="bi bi-lightning-charge me-2"></i>Fetch & Estimate';
+            }
+
+            // Reset Manual form button
+            const manualBtn = document.getElementById('manualSubmitBtn');
+            if (manualBtn) {
+                manualBtn.disabled = false;
+                manualBtn.innerHTML = '<i class="bi bi-calculator me-2"></i>Estimate Complexity';
+            }
+        }
+
+        function addProgressStep(step, isDone = false) {
+            const stepsEl = document.getElementById('progressSteps');
+            // Mark previous active as done
+            stepsEl.querySelectorAll('.progress-step.active').forEach(el => {
+                el.classList.remove('active');
+                el.classList.add('done');
+                el.innerHTML = el.innerHTML.replace('bi-arrow-right', 'bi-check-circle');
+            });
+            // Add new step
+            const stepEl = document.createElement('div');
+            stepEl.className = 'progress-step ' + (isDone ? 'done' : 'active');
+            stepEl.innerHTML = `<i class="bi ${isDone ? 'bi-check-circle' : 'bi-arrow-right'} me-2"></i>${step}`;
+            stepsEl.appendChild(stepEl);
+            stepsEl.scrollTop = stepsEl.scrollHeight;
+        }
+
+        function clearProgressSteps() {
+            document.getElementById('progressSteps').innerHTML = '';
+        }
+
+        function hideProgress() {
+            document.getElementById('progressOverlay').style.display = 'none';
+            if (progressTimer) {
+                clearInterval(progressTimer);
+                progressTimer = null;
+            }
+            abortController = null;
+        }
+
+        // Cancel button
+        document.getElementById('cancelFetch').addEventListener('click', () => {
+            if (abortController) {
+                abortController.abort();
+            }
+            resetUIState();
+        });
+
+        // Check JIRA connection status
+        async function checkJiraStatus() {
+            try {
+                const response = await fetch('/api/jira-status', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}' });
+                const data = await response.json();
+                const statusEl = document.getElementById('jiraStatus');
+                if (data.connected) {
+                    statusEl.innerHTML = '<i class="bi bi-cloud-check me-1"></i>JIRA Connected';
+                    statusEl.className = 'jira-status connected';
+                } else {
+                    statusEl.innerHTML = '<i class="bi bi-cloud-slash me-1"></i>JIRA Offline';
+                    statusEl.className = 'jira-status disconnected';
+                }
+            } catch (e) {
+                document.getElementById('jiraStatus').innerHTML = '<i class="bi bi-cloud-slash me-1"></i>Offline';
+            }
+        }
+        checkJiraStatus();
+
+        // File upload handling
+        const fileUploadZone = document.getElementById('fileUploadZone');
+        const fileInput = document.getElementById('fileInput');
+        let uploadedFileContent = null;
+
+        fileUploadZone.addEventListener('click', () => fileInput.click());
+        fileUploadZone.addEventListener('dragover', (e) => { e.preventDefault(); fileUploadZone.classList.add('has-file'); });
+        fileUploadZone.addEventListener('dragleave', () => { if (!uploadedFileContent) fileUploadZone.classList.remove('has-file'); });
+        fileUploadZone.addEventListener('drop', (e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); });
+        fileInput.addEventListener('change', (e) => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+        document.getElementById('clearFile').addEventListener('click', clearFile);
+
+        async function handleFile(file) {
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileInfo').style.display = 'block';
+            fileUploadZone.classList.add('has-file');
+
+            // For text files, read directly
+            if (file.name.match(/\.(txt|md)$/i)) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    document.getElementById('manualDescription').value = e.target.result;
+                    uploadedFileContent = e.target.result;
+                };
+                reader.readAsText(file);
+            } else {
+                // For DOCX/PDF, send to server
+                const formData = new FormData();
+                formData.append('file', file);
+                try {
+                    const response = await fetch('/api/parse-file', { method: 'POST', body: formData });
+                    const result = await response.json();
+                    if (result.description) {
+                        document.getElementById('manualDescription').value = result.description;
+                        if (result.title && !document.getElementById('manualTitle').value) {
+                            document.getElementById('manualTitle').value = result.title;
+                        }
+                        uploadedFileContent = result.description;
+                    }
+                } catch (err) {
+                    alert('Error parsing file: ' + err.message);
+                }
+            }
+        }
+
+        function clearFile() {
+            fileInput.value = '';
+            document.getElementById('fileInfo').style.display = 'none';
+            fileUploadZone.classList.remove('has-file');
+            uploadedFileContent = null;
+        }
+
+        // JIRA Form Submit
+        document.getElementById('jiraForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ticketType = document.getElementById('jiraTicketType').value;
+            const jiraId = document.getElementById('jiraId').value.trim().toUpperCase();
+
+            if (!ticketType || !jiraId) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const btn = document.getElementById('jiraSubmitBtn');
+            btn.disabled = true;
+            abortController = new AbortController();
+
+            try {
+                // For Initiative/Feature/Epic - fetch hierarchy and estimate all children
+                if (['initiative', 'feature', 'epic'].includes(ticketType)) {
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Fetching...';
+
+                    // Show progress overlay
+                    clearProgressSteps();
+                    showProgress(
+                        `Fetching ${ticketType} hierarchy...`,
+                        `Retrieving ${jiraId} and all linked items from JIRA`
+                    );
+                    addProgressStep(`Connecting to JIRA for ${jiraId}`);
+
+                    // Simulate progress updates (since we can't get real-time updates from sync call)
+                    const progressMessages = [
+                        { delay: 2000, msg: 'Fetching root ticket details...' },
+                        { delay: 5000, msg: 'Searching for child features...' },
+                        { delay: 10000, msg: 'Fetching epics under features...' },
+                        { delay: 20000, msg: 'Fetching stories under epics...' },
+                        { delay: 40000, msg: 'Still working... large hierarchy detected' },
+                        { delay: 60000, msg: 'This is taking longer than expected...' },
+                        { delay: 90000, msg: 'Almost there... finalizing data...' },
+                        { delay: 120000, msg: 'Very large dataset... please wait...' },
+                    ];
+
+                    progressMessages.forEach(({ delay, msg }) => {
+                        setTimeout(() => {
+                            if (document.getElementById('progressOverlay').style.display !== 'none') {
+                                addProgressStep(msg);
+                                document.getElementById('progressStatus').textContent = msg;
+                            }
+                        }, delay);
+                    });
+
+                    const response = await fetch('/api/estimate-hierarchy', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ jira_id: jiraId, ticket_type: ticketType }),
+                        signal: abortController.signal
+                    });
+                    const result = await response.json();
+
+                    hideProgress();
+
+                    if (!result.success) {
+                        throw new Error(result.error || 'Failed to fetch hierarchy');
+                    }
+
+                    displayHierarchyResults(result, ticketType);
+                } else {
+                    // For Story/Bug/Task - just fetch and estimate single ticket
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Fetching...';
+
+                    const fetchResponse = await fetch('/api/fetch-jira', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({ jira_id: jiraId }),
+                        signal: abortController.signal
+                    });
+                    const fetchData = await fetchResponse.json();
+
+                    if (!fetchData.success) {
+                        throw new Error(fetchData.error || 'Failed to fetch from JIRA');
+                    }
+
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Estimating...';
+
+                    const estimateResponse = await fetch('/api/auto-estimate', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            title: fetchData.ticket.title,
+                            description: fetchData.ticket.description,
+                            ticket_type: ticketType
+                        }),
+                        signal: abortController.signal
+                    });
+                    const result = await estimateResponse.json();
+                    displayResults(result, ticketType);
+                }
+            } catch (error) {
+                hideProgress();
+                if (error.name === 'AbortError') {
+                    console.log('Fetch cancelled by user or timeout');
+                } else {
+                    alert('Error: ' + error.message);
+                }
+            } finally {
+                resetUIState();
+            }
+        });
+
+        // Manual Form Submit
+        document.getElementById('manualForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ticketType = document.getElementById('manualTicketType').value;
+            const title = document.getElementById('manualTitle').value.trim();
+            const description = document.getElementById('manualDescription').value.trim();
+
+            if (!ticketType || !title) {
+                alert('Please fill in ticket type and title');
+                return;
+            }
+
+            if (!description) {
+                alert('Please provide a description');
+                return;
+            }
+
+            const btn = document.getElementById('manualSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Estimating...';
+
+            try {
+                const response = await fetch('/api/auto-estimate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ title, description, ticket_type: ticketType })
+                });
+                const result = await response.json();
+                displayResults(result, ticketType);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-calculator me-2"></i>Estimate Complexity';
+            }
+        });
+
+        // Display Results for Manual Entry / Single Ticket
+        function displayResults(data, ticketType) {
+            document.getElementById('placeholder').style.display = 'none';
+            document.getElementById('resultsPanel').style.display = 'block';
+            document.getElementById('comparisonCard').style.display = 'none'; // Hide comparison for manual entry
+
+            const isBreakdown = ['initiative', 'feature', 'epic'].includes(ticketType) && data.breakdown;
+            const typeLabels = {
+                'initiative': '🎯 Initiative',
+                'feature': '📦 Feature',
+                'epic': '📚 Epic',
+                'story': '📝 Story',
+                'bug': '🐛 Bug',
+                'task': '✅ Task'
+            };
+
+            document.getElementById('resultType').textContent = typeLabels[ticketType] || ticketType;
+
+            if (isBreakdown) {
+                const est = data.estimation;
+                document.getElementById('totalSP').textContent = est.total_story_points;
+                document.getElementById('totalDays').textContent = est.total_effort_days;
+                document.getElementById('totalSprints').textContent = est.estimated_sprints;
+                document.getElementById('totalCost').textContent = est.cost_aed ? est.cost_aed.toLocaleString() : '-';
+                document.getElementById('confidence').textContent = data.detection?.confidence + '%' || '-';
+                document.getElementById('storyCount').textContent = data.breakdown.story_count + ' stories (auto-generated)';
+
+                // Effort breakdown
+                let breakdownHtml = `
+                    <div class="row">
+                        <div class="col-4"><strong>Development:</strong> ${est.effort_breakdown.development} days</div>
+                        <div class="col-4"><strong>Testing:</strong> ${est.effort_breakdown.testing} days</div>
+                        <div class="col-4"><strong>Other:</strong> ${est.effort_breakdown.vendor_support} days</div>
+                    </div>
+                    <p class="mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i>Stories auto-generated from description analysis</p>
+                `;
+                document.getElementById('effortBreakdown').innerHTML = breakdownHtml;
+
+                // Stories list
+                document.getElementById('storiesCard').style.display = 'block';
+                document.getElementById('storiesCount').textContent = data.breakdown.story_count;
+
+                let storiesHtml = '';
+                data.story_estimates?.forEach((story, i) => {
+                    const cat = data.breakdown.stories[i]?.category || '';
+                    storiesHtml += `
+                        <div class="story-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-secondary badge-category me-2">${cat}</span>
+                                <span>${story.title.length > 45 ? story.title.substring(0, 45) + '...' : story.title}</span>
+                            </div>
+                            <div>
+                                <span class="badge bg-primary">${story.story_points} SP</span>
+                                <span class="badge bg-info">${story.tshirt_size}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                document.getElementById('storiesList').innerHTML = storiesHtml;
+            } else {
+                // Single item
+                const est = data.estimation;
+                document.getElementById('totalSP').textContent = est.story_points || est.total_story_points || '-';
+                document.getElementById('totalDays').textContent = est.effort_days || est.total_effort_days || '-';
+                document.getElementById('totalSprints').textContent = '-';
+                document.getElementById('totalCost').textContent = '-';
+                document.getElementById('confidence').textContent = data.detection?.confidence + '%' || '-';
+                document.getElementById('storyCount').textContent = '1 item';
+
+                document.getElementById('effortBreakdown').innerHTML = `
+                    <p><strong>Complexity:</strong> ${est.complexity || 'Medium'}</p>
+                    <p><strong>T-Shirt Size:</strong> ${est.tshirt_size || '-'}</p>
+                `;
+                document.getElementById('storiesCard').style.display = 'none';
+            }
+        }
+
+        // Display Results for JIRA Hierarchy (Initiative/Feature/Epic from JIRA)
+        function displayHierarchyResults(data, ticketType) {
+            document.getElementById('placeholder').style.display = 'none';
+            document.getElementById('resultsPanel').style.display = 'block';
+
+            const typeLabels = {
+                'initiative': '🎯 Initiative',
+                'feature': '📦 Feature',
+                'epic': '📚 Epic'
+            };
+
+            document.getElementById('resultType').textContent = (typeLabels[ticketType] || ticketType) + ' (from JIRA)';
+
+            // Show type mismatch warning if applicable
+            if (data.type_mismatch && data.mismatch_warning) {
+                alert('⚠️ Type Mismatch Warning:\n\n' + data.mismatch_warning + '\n\nThe estimation may not be accurate. Consider selecting the correct ticket type.');
+            }
+
+            if (!data.estimation) {
+                // No stories found
+                document.getElementById('totalSP').textContent = '-';
+                document.getElementById('totalDays').textContent = '-';
+                document.getElementById('totalSprints').textContent = '-';
+                document.getElementById('totalCost').textContent = '-';
+                document.getElementById('confidence').textContent = '-';
+                document.getElementById('storyCount').textContent = '0 stories';
+
+                document.getElementById('effortBreakdown').innerHTML = `
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>No child stories found in JIRA.</strong><br>
+                        <span class="small">The ${ticketType} "${data.root.key}" has no linked stories/tasks.</span><br>
+                        <span class="small">Try using <strong>Manual Entry</strong> to estimate based on description.</span>
+                    </div>
+                    <p><strong>Hierarchy found:</strong></p>
+                    <ul>
+                        <li>Features: ${data.hierarchy.features_count}</li>
+                        <li>Epics: ${data.hierarchy.epics_count}</li>
+                        <li>Stories: ${data.hierarchy.stories_count}</li>
+                    </ul>
+                `;
+                document.getElementById('storiesCard').style.display = 'none';
+                document.getElementById('comparisonCard').style.display = 'none';
+                return;
+            }
+
+            const est = data.estimation;
+            document.getElementById('totalSP').textContent = est.total_story_points;
+            document.getElementById('totalDays').textContent = est.total_effort_days;
+            document.getElementById('totalSprints').textContent = est.estimated_sprints;
+            document.getElementById('totalCost').textContent = est.cost_aed ? est.cost_aed.toLocaleString() : '-';
+            document.getElementById('confidence').textContent = est.confidence_level || '-';
+            document.getElementById('storyCount').textContent = data.stories.length + ' stories (from JIRA)';
+
+            // Effort breakdown with hierarchy info
+            let breakdownHtml = `
+                <div class="row mb-3">
+                    <div class="col-4"><strong>Development:</strong> ${est.effort_breakdown.development} days</div>
+                    <div class="col-4"><strong>Testing:</strong> ${est.effort_breakdown.testing} days</div>
+                    <div class="col-4"><strong>Other:</strong> ${est.effort_breakdown.vendor_support} days</div>
+                </div>
+                <div class="alert alert-info py-2 mb-0">
+                    <i class="bi bi-diagram-3 me-2"></i>
+                    <strong>JIRA Hierarchy:</strong>
+                    ${data.hierarchy.features_count > 0 ? data.hierarchy.features_count + ' Features → ' : ''}
+                    ${data.hierarchy.epics_count > 0 ? data.hierarchy.epics_count + ' Epics → ' : ''}
+                    ${data.stories.length} Stories
+                </div>
+            `;
+            document.getElementById('effortBreakdown').innerHTML = breakdownHtml;
+
+            // Populate Comparison Card if comparison data exists
+            if (data.comparison) {
+                const comp = data.comparison;
+                document.getElementById('comparisonCard').style.display = 'block';
+
+                document.getElementById('compJiraSP').textContent = comp.total_jira_sp;
+                document.getElementById('compOurSP').textContent = comp.total_estimated_sp;
+
+                // Variance display with color coding
+                const varianceEl = document.getElementById('compVariance');
+                const varianceBoxEl = document.getElementById('varianceBox');
+                if (comp.variance_sp === 0) {
+                    varianceEl.innerHTML = `<span class="text-success">0 SP (Perfect Match!)</span>`;
+                    varianceBoxEl.style.background = '#d1e7dd';
+                } else if (comp.variance_sp > 0) {
+                    varianceEl.innerHTML = `<span class="text-warning">+${comp.variance_sp} SP (+${comp.variance_pct}%)</span>`;
+                    varianceBoxEl.style.background = '#fff3cd';
+                } else {
+                    varianceEl.innerHTML = `<span class="text-info">${comp.variance_sp} SP (${comp.variance_pct}%)</span>`;
+                    varianceBoxEl.style.background = '#cff4fc';
+                }
+
+                // Accuracy breakdown numbers
+                document.getElementById('compExact').textContent = comp.exact_matches;
+                document.getElementById('compOver').textContent = comp.over_estimates;
+                document.getElementById('compUnder').textContent = comp.under_estimates;
+                document.getElementById('compNoSP').textContent = comp.stories_without_jira_sp;
+                document.getElementById('compMatchRate').textContent = comp.match_rate + '%';
+
+                // Progress bar widths
+                const totalComparable = comp.stories_with_jira_sp || 1;
+                document.getElementById('progressExact').style.width = (comp.exact_matches / totalComparable * 100) + '%';
+                document.getElementById('progressOver').style.width = (comp.over_estimates / totalComparable * 100) + '%';
+                document.getElementById('progressUnder').style.width = (comp.under_estimates / totalComparable * 100) + '%';
+            } else {
+                document.getElementById('comparisonCard').style.display = 'none';
+            }
+
+            // Stories list from JIRA
+            document.getElementById('storiesCard').style.display = 'block';
+            document.getElementById('storiesCount').textContent = data.stories.length;
+
+            // Helper function to completely remove Java object garbage from strings
+            function removeJavaGarbage(value) {
+                if (!value) return '';
+                let str = String(value);
+                // Remove entire Java object patterns like com.atlassian.greenhopper.service.sprint.Sprint@xxx[id=xxx,...]
+                str = str.replace(/com\.atlassian[^\]]*\]?/gi, '');
+                str = str.replace(/Sprint@[a-f0-9]+\[[^\]]*\]?/gi, '');
+                str = str.replace(/\[id=\d+[^\]]*\]?/gi, '');
+                str = str.replace(/rapidViewId=\d+/gi, '');
+                str = str.replace(/state=[A-Z]+/gi, '');
+                str = str.replace(/name=/gi, '');
+                str = str.replace(/greenhopper/gi, '');
+                str = str.replace(/service\.sprint/gi, '');
+                // Clean up whitespace, newlines, orphan commas and brackets
+                str = str.replace(/[\r\n]+/g, ' ');
+                str = str.replace(/,+/g, ' ');
+                str = str.replace(/\[+/g, '');
+                str = str.replace(/\]+/g, '');
+                str = str.replace(/\s+/g, ' ');
+                return str.trim();
+            }
+
+            // Helper function to extract valid JIRA key (e.g., ABC-123)
+            function sanitizeKey(value, defaultValue = 'Unknown') {
+                if (!value) return defaultValue;
+                // First completely remove all Java garbage
+                let str = removeJavaGarbage(value);
+                // Look for pattern where key might be split: "PROJECT-" ... "NUMBER"
+                const splitMatch = str.match(/([A-Z][A-Z0-9]*-)\s*(\d+)/);
+                if (splitMatch) {
+                    return splitMatch[1] + splitMatch[2];
+                }
+                // Try standard pattern
+                const keyMatch = str.match(/([A-Z][A-Z0-9]*-\d+)/);
+                if (keyMatch) {
+                    return keyMatch[1];
+                }
+                return defaultValue;
+            }
+
+            // Helper function to sanitize other fields
+            function sanitizeField(value, defaultValue = '') {
+                if (!value) return defaultValue;
+                let str = removeJavaGarbage(value);
+                return str || defaultValue;
+            }
+
+            let storiesHtml = '';
+            data.stories.forEach((story, index) => {
+                const existingSP = story.existing_sp ? `<span class="badge bg-secondary me-1" title="Existing SP">${story.existing_sp}</span>` : '';
+                const spDiff = story.existing_sp ? (story.estimated_sp - story.existing_sp) : null;
+                const diffBadge = spDiff !== null ?
+                    (spDiff === 0 ? '<span class="badge bg-success">✓</span>' :
+                     spDiff > 0 ? `<span class="badge bg-warning text-dark">+${spDiff}</span>` :
+                     `<span class="badge bg-info">${spDiff}</span>`) : '';
+
+                // Sanitize ALL fields to remove raw Java object strings
+                const storyKey = sanitizeKey(story.key, `Story-${index + 1}`);
+                const storyType = sanitizeField(story.type, 'Story');
+                const storySummary = sanitizeField(story.summary, '');
+                const displaySummary = storySummary.length > 60 ? storySummary.substring(0, 60) + '...' : storySummary;
+
+
+                storiesHtml += `
+                    <div class="story-item">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong class="text-primary">${storyKey}</strong>
+                                <span class="badge bg-light text-dark ms-2">${storyType}</span>
+                                <br>
+                                <span class="small">${displaySummary}</span>
+                            </div>
+                            <div class="text-end">
+                                ${existingSP}
+                                <span class="badge bg-primary">${story.estimated_sp} SP</span>
+                                ${diffBadge}
+                                <br>
+                                <span class="badge bg-info mt-1">${story.tshirt_size}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('storiesList').innerHTML = storiesHtml;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "enabled": false,
+  "dry_run": true,
+  "project_keys": [],
+  "team_filter": "",
+  "schedule": "manual",
+  "lookback_days": 7,
+  "min_story_points": 1,
+  "statuses_to_include": ["Done", "Closed", "Resolved"],
+  "issue_types_to_include": ["Story", "Bug", "Task"],
+  "story_points_field": "customfield_10004",
+  "time_logged_field": "timespent",
+  "last_run": null,
+  "last_run_tickets_added": 0,
+  "_comments": {
+    "enabled": "Set to true to enable auto-training",
+    "dry_run": "When true, shows preview only without saving data",
+    "project_keys": "List of JIRA project keys e.g. [\"TREX\", \"WEBMOBPFM\"]",
+    "team_filter": "Optional: filter by team/component",
+    "schedule": "manual | weekly | daily",
+    "lookback_days": "How many days back to fetch completed tickets",
+    "statuses_to_include": "JIRA statuses that indicate completion",
+    "story_points_field": "Custom field ID for story points in your JIRA"
+  }
+}
+

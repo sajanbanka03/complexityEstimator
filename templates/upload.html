@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document - BUSLA Complexity Estimator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+    <style>
+        .upload-zone {
+            border: 3px dashed #dee2e6;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #f8f9fa;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: #0d6efd;
+            background: #e7f1ff;
+        }
+        .upload-zone i {
+            font-size: 4rem;
+            color: #6c757d;
+        }
+        .upload-zone.dragover i {
+            color: #0d6efd;
+        }
+        .file-info {
+            background: #e7f1ff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .supported-formats {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        .result-card {
+            display: none;
+        }
+        .story-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .story-item .badge {
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-calculator-fill me-2"></i>
+                <span>BUSLA</span> Complexity Estimator
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/single">Estimate</a>
+                <a class="nav-link active" href="/upload">Upload</a>
+                <a class="nav-link" href="/login"><i class="bi bi-gear"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-file-earmark-arrow-up me-2"></i>Upload Document</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            <h5 class="mt-3">Drop file here or click to upload</h5>
+                            <p class="supported-formats mb-0">
+                                Supported: .docx, .doc, .txt, .pdf, .md, .json
+                            </p>
+                            <input type="file" id="fileInput" style="display: none;"
+                                   accept=".docx,.doc,.txt,.pdf,.md,.json">
+                        </div>
+
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-file-earmark-text me-2"></i>
+                                    <strong id="fileName">-</strong>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-danger" id="clearFile">
+                                    <i class="bi bi-x"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted" id="fileSize">-</small>
+                        </div>
+
+                        <div class="mt-3" id="extractedContent" style="display: none;">
+                            <label class="form-label">Extracted Title</label>
+                            <input type="text" class="form-control mb-2" id="extractedTitle">
+
+                            <label class="form-label">Extracted Description <small class="text-muted">(editable)</small></label>
+                            <textarea class="form-control" id="extractedDescription" rows="8"></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary w-100 mt-3" id="estimateBtn" disabled>
+                            <i class="bi bi-calculator me-2"></i>Estimate Complexity
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div id="results" class="result-card">
+                    <!-- Detection Info -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="bi bi-search me-2"></i>Auto-Detection Result</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-4">
+                                    <strong>Type:</strong>
+                                    <span id="detectedType" class="badge bg-primary ms-2">-</span>
+                                </div>
+                                <div class="col-4">
+                                    <strong>Confidence:</strong>
+                                    <span id="confidence">-</span>
+                                </div>
+                                <div class="col-4">
+                                    <strong>Auto-Breakdown:</strong>
+                                    <span id="needsBreakdown">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estimation Summary -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="bi bi-graph-up me-2"></i>Estimation Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center mb-3">
+                                <div class="col-3">
+                                    <div class="p-3 bg-light rounded">
+                                        <h2 class="text-primary mb-0" id="totalSP">-</h2>
+                                        <small class="text-muted">Story Points</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="p-3 bg-light rounded">
+                                        <h2 class="mb-0" id="totalDays">-</h2>
+                                        <small class="text-muted">Days</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="p-3 bg-light rounded">
+                                        <h2 class="mb-0" id="sprints">-</h2>
+                                        <small class="text-muted">Sprints</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="p-3 bg-light rounded">
+                                        <h4 class="mb-0" id="cost">-</h4>
+                                        <small class="text-muted">AED</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generated Stories -->
+                    <div class="card shadow-sm mb-4" id="storiesCard" style="display: none;">
+                        <div class="card-header">
+                            <h6 class="mb-0">Auto-Generated Stories (<span id="storyCount">0</span>)</h6>
+                        </div>
+                        <div class="card-body" id="storiesList" style="max-height: 400px; overflow-y: auto;">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="placeholder" class="text-center py-5 text-muted">
+                    <i class="bi bi-file-earmark-arrow-up display-1"></i>
+                    <p class="mt-3">Upload a document to estimate complexity</p>
+                    <p class="small">The tool will auto-detect if it's an Initiative, Feature, or single Story</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const extractedContent = document.getElementById('extractedContent');
+        const estimateBtn = document.getElementById('estimateBtn');
+
+        let currentFileContent = null;
+
+        // Click to upload
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        // Drag and drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length) handleFile(files[0]);
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) handleFile(e.target.files[0]);
+        });
+
+        // Clear file
+        document.getElementById('clearFile').addEventListener('click', () => {
+            fileInput.value = '';
+            fileInfo.style.display = 'none';
+            extractedContent.style.display = 'none';
+            estimateBtn.disabled = true;
+            currentFileContent = null;
+        });
+
+        async function handleFile(file) {
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            fileInfo.style.display = 'block';
+
+            // Read file content
+            const reader = new FileReader();
+
+            reader.onload = async (e) => {
+                let content = e.target.result;
+                let text = '';
+
+                // For binary files (docx, doc, pdf), we need server-side processing
+                // For now, handle text files client-side
+                if (file.name.endsWith('.txt') || file.name.endsWith('.md')) {
+                    text = content;
+                } else if (file.name.endsWith('.json')) {
+                    try {
+                        const data = JSON.parse(content);
+                        if (Array.isArray(data) && data.length > 0) {
+                            text = data.map(item =>
+                                `${item.title || item.summary || ''}\n\n${item.description || item.body || ''}`
+                            ).join('\n\n---\n\n');
+                        } else if (typeof data === 'object') {
+                            text = `${data.title || data.summary || ''}\n\n${data.description || data.body || ''}`;
+                        }
+                    } catch (err) {
+                        text = content;
+                    }
+                } else {
+                    // For DOCX, DOC, PDF - send to server for parsing
+                    const formData = new FormData();
+                    formData.append('file', file);
+
+                    try {
+                        const response = await fetch('/api/parse-file', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const result = await response.json();
+
+                        if (result.error) {
+                            alert('Error parsing file: ' + result.error);
+                            return;
+                        }
+
+                        document.getElementById('extractedTitle').value = result.title || '';
+                        document.getElementById('extractedDescription').value = result.description || '';
+                        extractedContent.style.display = 'block';
+                        estimateBtn.disabled = false;
+                        currentFileContent = result;
+                        return;
+                    } catch (err) {
+                        alert('Error uploading file: ' + err.message);
+                        return;
+                    }
+                }
+
+                // Extract title from first line
+                const lines = text.trim().split('\n');
+                const title = lines[0] || 'Uploaded Document';
+                const description = lines.slice(1).join('\n').trim();
+
+                document.getElementById('extractedTitle').value = title;
+                document.getElementById('extractedDescription').value = description;
+                extractedContent.style.display = 'block';
+                estimateBtn.disabled = false;
+                currentFileContent = { title, description };
+            };
+
+            if (file.name.endsWith('.txt') || file.name.endsWith('.md') || file.name.endsWith('.json')) {
+                reader.readAsText(file);
+            } else {
+                // For binary files, read as ArrayBuffer and send to server
+                const formData = new FormData();
+                formData.append('file', file);
+
+                try {
+                    const response = await fetch('/api/parse-file', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const result = await response.json();
+
+                    if (result.error) {
+                        alert('Error parsing file: ' + result.error);
+                        return;
+                    }
+
+                    document.getElementById('extractedTitle').value = result.title || '';
+                    document.getElementById('extractedDescription').value = result.description || '';
+                    extractedContent.style.display = 'block';
+                    estimateBtn.disabled = false;
+                    currentFileContent = result;
+                } catch (err) {
+                    alert('Error uploading file: ' + err.message);
+                }
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Estimate button
+        estimateBtn.addEventListener('click', async () => {
+            const title = document.getElementById('extractedTitle').value;
+            const description = document.getElementById('extractedDescription').value;
+
+            if (!title && !description) {
+                alert('Please upload a file first');
+                return;
+            }
+
+            estimateBtn.disabled = true;
+            estimateBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing...';
+
+            try {
+                const response = await fetch('/api/auto-estimate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ title, description })
+                });
+
+                const result = await response.json();
+                displayResults(result);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                estimateBtn.disabled = false;
+                estimateBtn.innerHTML = '<i class="bi bi-calculator me-2"></i>Estimate Complexity';
+            }
+        });
+
+        function displayResults(result) {
+            document.getElementById('placeholder').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+
+            // Detection info
+            document.getElementById('detectedType').textContent = result.detection.type.toUpperCase();
+            document.getElementById('confidence').textContent = result.detection.confidence + '%';
+            document.getElementById('needsBreakdown').textContent = result.detection.needs_breakdown ? 'Yes' : 'No';
+
+            // Estimation summary
+            if (result.estimation.total_story_points !== undefined) {
+                // Initiative estimation
+                document.getElementById('totalSP').textContent = result.estimation.total_story_points;
+                document.getElementById('totalDays').textContent = result.estimation.total_effort_days;
+                document.getElementById('sprints').textContent = result.estimation.estimated_sprints;
+                document.getElementById('cost').textContent = result.estimation.cost_aed?.toLocaleString() || '-';
+
+                // Show stories
+                if (result.breakdown && result.breakdown.stories) {
+                    document.getElementById('storiesCard').style.display = 'block';
+                    document.getElementById('storyCount').textContent = result.breakdown.story_count;
+
+                    const storiesList = document.getElementById('storiesList');
+                    storiesList.innerHTML = '';
+
+                    result.story_estimates?.forEach((story, i) => {
+                        const storyInfo = result.breakdown.stories[i] || {};
+                        const div = document.createElement('div');
+                        div.className = 'story-item';
+                        div.innerHTML = `
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <strong>${story.title}</strong>
+                                    <span class="badge bg-secondary ms-2">${storyInfo.category || ''}</span>
+                                </div>
+                                <div>
+                                    <span class="badge bg-primary">${story.story_points} SP</span>
+                                    <span class="badge bg-info">${story.tshirt_size}</span>
+                                </div>
+                            </div>
+                        `;
+                        storiesList.appendChild(div);
+                    });
+                }
+            } else {
+                // Single story estimation
+                document.getElementById('totalSP').textContent = result.estimation.story_points;
+                document.getElementById('totalDays').textContent = result.estimation.effort_days;
+                document.getElementById('sprints').textContent = '-';
+                document.getElementById('cost').textContent = '-';
+                document.getElementById('storiesCard').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,45 @@
+{
+    "keywords": {
+        "_comment": "Add domain-specific keywords here that map to complexity codes",
+        "ccavenue": {"category": "Payment Gateway", "complexity_code": "PAY3", "effort_boost": 2.0},
+        "flx": {"category": "FLX Integration", "complexity_code": "IN2", "effort_boost": 1.5},
+        "emi": {"category": "EMI Feature", "complexity_code": "PAY3", "effort_boost": 1.5},
+        "baggage": {"category": "Baggage Service", "complexity_code": "IN2", "effort_boost": 1.0},
+        "seat selection": {"category": "Seat Service", "complexity_code": "IN2", "effort_boost": 1.0},
+        "pnr": {"category": "PNR Operations", "complexity_code": "IN3", "effort_boost": 1.5}
+    },
+    "definitions": {
+        "_comment": "Add custom complexity definitions specific to your domain",
+        "PAY3": {
+            "code": "PAY3",
+            "category": "Payment Integration",
+            "description": "Payment gateway integration - Complex (3DS, EMI, multi-currency)",
+            "complexity": "H",
+            "effort_days": 8.0,
+            "keywords": ["payment gateway", "ccavenue", "emi", "3ds", "instalment", "authorization"]
+        },
+        "FLX2": {
+            "code": "FLX2",
+            "category": "FLX Integration",
+            "description": "FLX API Integration - Standard pricing/availability",
+            "complexity": "M",
+            "effort_days": 5.0,
+            "keywords": ["flx", "flight pricing", "availability", "fare rules"]
+        },
+        "MYB2": {
+            "code": "MYB2",
+            "category": "MYB Integration",
+            "description": "Manage Your Booking - Standard changes",
+            "complexity": "M",
+            "effort_days": 4.0,
+            "keywords": ["myb", "manage booking", "post booking", "ancillary add"]
+        }
+    },
+    "effort_overrides": {
+        "_comment": "Override default effort values for specific complexity codes",
+        "AP3": 6.0,
+        "IN3": 10.0,
+        "SC4": 10.0
+    }
+}
+

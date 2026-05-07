@@ -1,0 +1,24 @@
+﻿:root { --primary-color: #c60c30; --secondary-color: #1a1a2e; }
+body { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); min-height: 100vh; }
+.navbar { background: linear-gradient(90deg, var(--secondary-color), #2d2d44) !important; }
+.navbar-brand { font-weight: 700; color: white !important; }
+.navbar-brand span { color: var(--primary-color); }
+.hero-section { padding: 60px 0; text-align: center; }
+.hero-title { font-size: 2.5rem; font-weight: 700; color: var(--secondary-color); }
+.hero-title span { color: var(--primary-color); }
+.hero-subtitle { color: #6c757d; max-width: 600px; margin: 0 auto; }
+.feature-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s ease; height: 100%; text-decoration: none; color: inherit; display: block; }
+.feature-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+.feature-icon { width: 80px; height: 80px; background: var(--primary-color); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+.feature-icon i { font-size: 2rem; color: white; }
+.feature-title { font-size: 1.5rem; font-weight: 600; color: var(--secondary-color); }
+.feature-desc { color: #6c757d; }
+.btn-primary { background: var(--primary-color); border-color: var(--primary-color); }
+.btn-primary:hover { background: #a00a28; border-color: #a00a28; }
+.btn-outline-primary { color: var(--primary-color); border-color: var(--primary-color); }
+.btn-outline-primary:hover { background: var(--primary-color); border-color: var(--primary-color); }
+.complexity-L { background: #d4edda; color: #155724; }
+.complexity-M { background: #fff3cd; color: #856404; }
+.complexity-H { background: #f8d7da; color: #721c24; }
+footer { background: var(--secondary-color); color: #adb5bd; padding: 1rem 0; text-align: center; }
+.card-header.bg-primary { background: var(--primary-color) !important; }

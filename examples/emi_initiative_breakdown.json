@@ -1,0 +1,51 @@
+[
+  {
+    "title": "OSA-142-1: CCAvenue Integration - API Setup & BIN Check",
+    "description": "Integrate with CCAvenue payment gateway for EMI functionality.\n\nTechnical Requirements:\n- Set up CCAvenue API integration\n- Implement BIN check service to validate card eligibility\n- Fetch EMI plans from CCAvenue based on card BIN\n- Handle API authentication and security\n- Implement retry logic and error handling\n- Add logging and monitoring\n\nAcceptance Criteria:\n- System can validate if a card is eligible for EMI\n- EMI plans are fetched correctly from CCAvenue\n- API errors are handled gracefully"
+  },
+  {
+    "title": "OSA-142-2: EMI Plan Display UI - IBE Payment Page",
+    "description": "Display EMI options on the IBE (Initial Booking Engine) payment page.\n\nUI Requirements:\n- Add EMI payment option to payment methods\n- Display EMI plans with monthly instalment, tenure, total payable, APR\n- Allow customer to select preferred EMI plan\n- Show/hide EMI option based on eligibility\n- Mobile responsive design\n- WCAG accessibility compliance\n\nTechnical:\n- Frontend React/Angular components\n- Integration with CCAvenue BIN check\n- State management for selected plan"
+  },
+  {
+    "title": "OSA-142-3: EMI Plan Display UI - MYB Payment Page",
+    "description": "Display EMI options on the MYB (Manage Your Booking) payment page for ancillaries.\n\nUI Requirements:\n- Add EMI payment option to MYB payment methods\n- Display EMI plans with monthly instalment, tenure, total payable, APR\n- Allow customer to select preferred EMI plan\n- Show/hide EMI option based on eligibility\n- Mobile responsive design\n\nTechnical:\n- Reuse components from IBE where possible\n- Integration with existing MYB payment flow"
+  },
+  {
+    "title": "OSA-142-4: Payment Processing - EMI Authorization Flow",
+    "description": "Implement the EMI payment authorization flow with CCAvenue.\n\nTechnical Requirements:\n- Include EMI parameters (issuer, plan, tenure) in authorization request\n- Handle 3-D Secure/OTP flow for EMI transactions\n- Process authorization response from CCAvenue\n- Handle payment success and failure scenarios\n- Implement retry logic (up to 3 attempts)\n- Error handling and user messaging\n\nIntegration Points:\n- CCAvenue payment API\n- Existing payment orchestration service\n- PNR ticketing service"
+  },
+  {
+    "title": "OSA-142-5: Confirmation & Communication - EMI Details",
+    "description": "Display EMI details on confirmation page and in customer communications.\n\nRequirements:\n- Show selected EMI plan on booking confirmation page\n- Include EMI details in confirmation email\n- Update email templates with EMI information\n- Display tenure, monthly amount, total payable, APR\n\nTechnical:\n- Update confirmation page components\n- Modify email service templates\n- Store EMI details in booking record"
+  },
+  {
+    "title": "OSA-142-6: Eligibility Configuration - Business Rules",
+    "description": "Implement configurable eligibility rules for EMI payment option.\n\nConfiguration Parameters:\n- Point of Sale (India)\n- Channel (Desktop, Mobile Web, Mobile App, Resconnect, DEX)\n- Booking Module (IBE, MYB)\n- Minimum Days to Departure\n- Minimum Transaction Value\n\nTechnical:\n- Add configuration in payment gateway rules\n- Implement rule evaluation logic\n- Admin interface for rule management\n- Caching for performance"
+  },
+  {
+    "title": "OSA-142-7: Refund Processing - EMI Transactions",
+    "description": "Handle refunds for EMI transactions via CCAvenue.\n\nRequirements:\n- Process refund requests for EMI bookings\n- Send refund to CCAvenue\n- Handle partial and full refunds\n- Update customer communication for EMI refunds\n- Document issuer re-amortization handling\n\nTechnical:\n- Integration with existing refund service\n- CCAvenue refund API integration\n- Update refund status tracking"
+  },
+  {
+    "title": "OSA-142-8: Mobile App Integration - iOS & Android",
+    "description": "Integrate EMI payment option in mobile apps.\n\nRequirements:\n- Add EMI option to iOS app payment flow\n- Add EMI option to Android app payment flow\n- Display EMI plans with all details\n- Handle 3DS/OTP in mobile context\n- Native UI components matching app design\n\nTechnical:\n- iOS Swift/SwiftUI implementation\n- Android Kotlin implementation\n- Shared business logic with web"
+  },
+  {
+    "title": "OSA-142-9: Resconnect & DEX Channel Integration",
+    "description": "Enable EMI payment option for Resconnect and DEX channels.\n\nRequirements:\n- Add EMI support to Resconnect API\n- Add EMI support to DEX integration\n- API documentation update\n- Partner communication and testing\n\nTechnical:\n- API endpoint modifications\n- Request/response schema updates\n- Channel-specific eligibility rules"
+  },
+  {
+    "title": "OSA-142-10: Analytics & Reporting - EMI Metrics",
+    "description": "Implement tracking and reporting for EMI transactions.\n\nMetrics to Track:\n- EMI attach rate\n- Conversion uplift\n- Average order value (AOV)\n- EMI usage by bank/tenure\n- Success/failure rates\n\nTechnical:\n- Event tracking implementation\n- Dashboard creation\n- Integration with existing analytics platform"
+  },
+  {
+    "title": "OSA-142-11: Component Tests & E2E Testing",
+    "description": "Write comprehensive tests for EMI functionality.\n\nTest Coverage:\n- Unit tests for EMI logic\n- Component tests for payment flow\n- Integration tests with CCAvenue (sandbox)\n- E2E tests for full booking flow\n- Error scenario testing\n- Retry logic testing\n\nTechnical:\n- WireMock stubs for CCAvenue\n- Lean CT framework\n- Test data setup"
+  },
+  {
+    "title": "OSA-142-12: Documentation & Vendor Coordination",
+    "description": "Documentation and CCAvenue vendor coordination.\n\nDeliverables:\n- Technical design document\n- API documentation\n- Runbook for operations\n- CCAvenue sandbox testing\n- UAT coordination with CCAvenue\n- Go-live checklist\n\nVendor Support:\n- CCAvenue integration support\n- Sandbox environment setup\n- Production certification"
+  }
+]
+

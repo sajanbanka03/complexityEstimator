@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUSLA Complexity Estimator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); min-height: 100vh; }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-title { font-size: 2.8rem; font-weight: 700; margin-bottom: 15px; }
+        .hero-subtitle { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        .main-cta-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            padding: 40px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .main-cta-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+        }
+        .main-cta-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: white;
+            margin-bottom: 20px;
+        }
+        .main-cta-title { font-size: 1.8rem; font-weight: 700; color: #333; margin-bottom: 15px; }
+        .capability-list { list-style: none; padding: 0; margin: 20px 0; }
+        .capability-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex; align-items: center;
+        }
+        .capability-list li:last-child { border-bottom: none; }
+        .capability-list i {
+            color: #667eea;
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 24px;
+        }
+        .capability-list .badge {
+            margin-left: auto;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .btn-start:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .secondary-cards { margin-top: 40px; }
+        .secondary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .secondary-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            color: inherit;
+        }
+        .secondary-card-icon {
+            width: 50px; height: 50px;
+            background: #f0f4ff;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: #667eea;
+            margin-bottom: 15px;
+        }
+        .secondary-card h5 { font-weight: 600; margin-bottom: 10px; }
+        .secondary-card p { color: #6c757d; font-size: 0.9rem; margin-bottom: 0; }
+
+        .features-section {
+            background: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        .feature-pill {
+            display: inline-flex;
+            align-items: center;
+            background: #f0f4ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.85rem;
+            color: #667eea;
+        }
+        .feature-pill i { margin-right: 8px; }
+
+        footer {
+            background: #2d3748;
+            color: rgba(255,255,255,0.7);
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        .jira-status {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 100;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .jira-status.connected { color: #0f5132; border: 1px solid #d1e7dd; }
+        .jira-status.disconnected { color: #842029; border: 1px solid #f8d7da; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: transparent; position: absolute; width: 100%; z-index: 100;">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-calculator-fill me-2"></i>
+                <span>BUSLA</span> Complexity Estimator
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/single">Estimate</a>
+                <a class="nav-link" href="/upload">Upload</a>
+                <a class="nav-link" href="/login"><i class="bi bi-gear"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="jiraStatus" class="jira-status disconnected" style="display: none;">
+        <i class="bi bi-cloud-slash me-1"></i> JIRA Offline
+    </div>
+
+    <section class="hero-section text-center">
+        <div class="container" style="position: relative; z-index: 1;">
+            <h1 class="hero-title">🧮 Complexity-Based Estimation</h1>
+            <p class="hero-subtitle">
+                Automatically estimate JIRA tickets using the BUSLA framework.
+                Works with Stories, Epics, Features, and complete Initiatives.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Main CTA Card -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="main-cta-card text-center">
+                    <div class="d-flex justify-content-center">
+                        <div class="main-cta-icon">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+                    </div>
+                    <h2 class="main-cta-title">Estimate Any JIRA Ticket</h2>
+                    <p class="text-muted mb-4">Fetch directly from JIRA or paste description manually</p>
+
+                    <ul class="capability-list">
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>📝 Stories, Bugs, Tasks</span>
+                            <span class="badge bg-success">Single item</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>📚 Epics</span>
+                            <span class="badge bg-primary">All child stories</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>📦 Features</span>
+                            <span class="badge bg-info">Full hierarchy</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>🎯 Initiatives</span>
+                            <span class="badge bg-warning text-dark">Complete breakdown</span>
+                        </li>
+                    </ul>
+
+                    <a href="/single" class="btn btn-primary btn-start btn-lg">
+                        <i class="bi bi-rocket-takeoff me-2"></i>Start Estimating
+                    </a>
+
+                    <p class="mt-3 mb-0">
+                        <a href="/login" class="text-muted small">
+                            <i class="bi bi-plug me-1"></i>Connect to JIRA first
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary Cards -->
+        <div class="row secondary-cards g-4 justify-content-center">
+            <div class="col-md-5">
+                <a href="/upload" class="secondary-card">
+                    <div class="secondary-card-icon">
+                        <i class="bi bi-file-earmark-arrow-up"></i>
+                    </div>
+                    <h5>Upload Document</h5>
+                    <p>Upload .docx, .pdf, or .txt files and auto-detect ticket type for quick estimation.</p>
+                </a>
+            </div>
+            <div class="col-md-5">
+                <a href="/login" class="secondary-card">
+                    <div class="secondary-card-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <h5>JIRA Connection</h5>
+                    <p>Connect to JIRA to fetch tickets directly by ID and get full hierarchy analysis.</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container text-center">
+            <h5 class="text-muted mb-4">Powered by BUSLA Framework</h5>
+            <div>
+                <span class="feature-pill"><i class="bi bi-graph-up"></i>Story Points</span>
+                <span class="feature-pill"><i class="bi bi-clock"></i>Effort Days</span>
+                <span class="feature-pill"><i class="bi bi-calendar3"></i>Sprint Planning</span>
+                <span class="feature-pill"><i class="bi bi-currency-dollar"></i>Cost Estimation</span>
+                <span class="feature-pill"><i class="bi bi-bar-chart"></i>Accuracy Comparison</span>
+                <span class="feature-pill"><i class="bi bi-diagram-3"></i>Hierarchy Analysis</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">BUSLA Complexity Estimator v2.0 • Built for TREX Team</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check JIRA connection status
+        async function checkJiraStatus() {
+            try {
+                const response = await fetch('/api/jira-status', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: '{}'
+                });
+                const data = await response.json();
+                const statusEl = document.getElementById('jiraStatus');
+                statusEl.style.display = 'block';
+
+                if (data.connected) {
+                    statusEl.innerHTML = '<i class="bi bi-cloud-check me-1"></i> JIRA Connected';
+                    statusEl.className = 'jira-status connected';
+                } else {
+                    statusEl.innerHTML = '<i class="bi bi-cloud-slash me-1"></i> JIRA Offline';
+                    statusEl.className = 'jira-status disconnected';
+                }
+            } catch (e) {
+                // Keep hidden if error
+            }
+        }
+        checkJiraStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+[
+  {
+    "title": "TREX-1234: Add Excess Baggage Pricing API",
+    "description": "Implement a new REST API endpoint for excess baggage pricing.\n\nThe API should:\n- Accept passenger and flight details via POST request\n- Integrate with the FLX pricing service to get base prices\n- Apply discount rules based on loyalty tier\n- Return pricing bands with applicable taxes\n- Handle multiple currencies (AED, USD, EUR)\n\nTechnical requirements:\n- Spring Boot microservice\n- Kafka event publishing for analytics\n- Redis caching for frequent requests\n- Component tests (CT) required\n\nAcceptance Criteria:\nGiven a valid passenger request\nWhen the pricing API is called\nThen return pricing bands with correct discounts"
+  },
+  {
+    "title": "TREX-1235: Fix Currency Conversion Bug",
+    "description": "Bug fix: Currency conversion is returning incorrect values for JPY.\n\nSteps to reproduce:\n1. Request pricing with currency=JPY\n2. Observe the response\n\nExpected: Correct JPY conversion\nActual: Values are multiplied incorrectly\n\nRoot cause: Missing decimal handling for zero-decimal currencies"
+  },
+  {
+    "title": "TREX-1236: Implement MYB Dashboard",
+    "description": "Create a new dashboard for Manage Your Booking (MYB) portal.\n\nUI Requirements:\n- Display booking summary with 3 tabs\n- Flight details section with segment information\n- Passenger list with expandable details\n- Add ancillary services section\n- Payment summary widget\n- Mobile responsive design\n\nAPI Integration:\n- GET /api/v2/bookings/{pnr}\n- GET /api/v2/ancillaries/available\n- POST /api/v2/ancillaries/add\n\nAccessibility:\n- WCAG 2.1 AA compliance\n- Screen reader support"
+  },
+  {
+    "title": "TREX-1237: Database Migration for New Schema",
+    "description": "Migrate passenger_ancillaries table to new normalized schema.\n\nChanges:\n- Split into passenger_services and service_pricing tables\n- Add foreign key constraints\n- Create indexes for performance\n- Migrate existing data (approx 50M records)\n- Update stored procedures\n\nRollback plan required.\nDowntime window: 2 hours"
+  },
+  {
+    "title": "TREX-1238: Integrate with Partner GDS",
+    "description": "Integrate our ancillary services with Amadeus and Sabre GDS systems.\n\nScope:\n- Implement EDIFACT message parsing\n- Build adapter for each GDS\n- Handle async responses via MQ\n- Implement retry logic with exponential backoff\n- Add monitoring and alerting\n\nVendor coordination required for testing in their sandbox environment.\n\nSIT support: 5 days\nUAT support: 3 days"
+  },
+  {
+    "title": "TREX-1239: Update Config for New Environment",
+    "description": "Update configuration for new UAT3 environment.\n\nChanges needed:\n- Add application-uat3.yml\n- Update Kubernetes deployment manifest\n- Configure secrets in Vault\n- Update CI/CD pipeline"
+  },
+  {
+    "title": "TREX-1240: Performance Testing for Q4 Peak",
+    "description": "Conduct performance testing for Q4 peak season readiness.\n\nTest scenarios:\n- 500 TPS sustained load for 1 hour\n- Spike test: 0 to 1000 TPS in 30 seconds\n- Endurance test: 200 TPS for 8 hours\n- Chaos test: Pod failure recovery\n\nTools: Gatling, K6\nEnvironment: PERF1\n\nDeliverables:\n- Performance test report\n- Identified bottlenecks\n- Optimization recommendations"
+  },
+  {
+    "title": "TREX-1241: Add Component Tests for Payment Flow",
+    "description": "Write component tests for the post-payment fulfilment flow.\n\nTest coverage:\n- Happy path: Payment success -> Order confirmation\n- Error handling: Payment failure scenarios\n- Retry logic verification\n- Event publishing validation\n\nFollow Lean CT framework guidelines.\nUse WireMock for external service stubs."
+  }
+]
+

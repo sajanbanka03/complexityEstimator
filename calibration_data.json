@@ -1,0 +1,36 @@
+{
+    "historical_tickets": [],
+    "multiplier": 1.0,
+    "category_multipliers": {},
+    "last_updated": null,
+    "_instructions": {
+        "how_to_use": [
+            "1. Add completed tickets to the 'historical_tickets' array",
+            "2. Each ticket should have actual_story_points and actual_effort_days",
+            "3. Run calibration to get recommended adjustments",
+            "4. The system will learn from your team's velocity"
+        ],
+        "example_ticket": {
+            "jira_id": "TREX-1234",
+            "title": "Implement EMI payment with CCAvenue",
+            "description": "API integration for EMI...",
+            "actual_story_points": 8,
+            "actual_effort_days": 10.5,
+            "ticket_type": "story",
+            "category": "api_integration",
+            "completed_date": "2026-03-15",
+            "notes": "Vendor delays"
+        },
+        "categories": [
+            "api_integration",
+            "ui_frontend",
+            "backend_logic",
+            "database",
+            "configuration",
+            "testing",
+            "mobile",
+            "infrastructure"
+        ]
+    }
+}
+

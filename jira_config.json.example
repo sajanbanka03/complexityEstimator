@@ -1,0 +1,17 @@
+{
+  "base_url": "https://jira.emirates.com",
+  "auth_type": "basic",
+  "username": "your.email@emirates.com",
+  "api_token": "your-api-token-here",
+  "personal_access_token": "",
+  "verify_ssl": true,
+  "_instructions": {
+    "base_url": "Your JIRA instance URL. Examples: https://company.atlassian.net (Cloud) or https://jira.company.com (Server)",
+    "auth_type": "Choose: 'basic' (username+token), 'bearer' (PAT), or 'none'",
+    "username": "For Cloud: your email. For Server: your username",
+    "api_token": "For Cloud: API token from https://id.atlassian.com/manage-profile/security/api-tokens. For Server: your password",
+    "personal_access_token": "Only for Server/Data Center when using 'bearer' auth type",
+    "verify_ssl": "Set to false if your JIRA uses a self-signed certificate"
+  }
+}
+

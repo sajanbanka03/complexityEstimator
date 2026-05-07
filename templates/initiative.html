@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiative Estimation - BUSLA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    <link href="/static/styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark"><div class="container"><a class="navbar-brand" href="/"><i class="bi bi-calculator-fill me-2"></i><span>BUSLA</span> Complexity Estimator</a><div class="navbar-nav ms-auto"><a class="nav-link" href="/single">Estimate</a><a class="nav-link" href="/upload">Upload</a><a class="nav-link" href="/login"><i class="bi bi-gear"></i></a></div></div></nav>
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-dark text-white"><h5 class="mb-0"><i class="bi bi-collection me-2"></i>Bulk Estimation</h5></div>
+                    <div class="card-body">
+                        <form id="initiativeForm">
+                            <div class="mb-3"><label class="form-label">Initiative Name</label><input type="text" class="form-control" id="initName" value="New Initiative"></div>
+                            <div class="row mb-3"><div class="col-6"><label class="form-label">Sprint Velocity</label><input type="number" class="form-control" id="velocity" value="40"></div><div class="col-6"><label class="form-label">Team Size</label><input type="number" class="form-control" id="teamSize" value="6"></div></div>
+                            <div class="mb-3"><label class="form-label">Tickets (JSON Array)</label><textarea class="form-control" id="ticketsJson" rows="15" placeholder='[{"title":"Ticket 1","description":"..."}]'></textarea><small class="text-muted">Paste JSON array with title and description</small></div>
+                            <button type="button" class="btn btn-secondary w-100 mb-2" onclick="loadSample()"><i class="bi bi-file-earmark-text me-2"></i>Load Sample Data</button>
+                            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-calculator me-2"></i>Estimate Initiative</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div id="results" style="display:none;">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-success text-white"><h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Initiative Summary</h5></div>
+                        <div class="card-body">
+                            <div class="row text-center mb-4">
+                                <div class="col-3"><div class="p-3 bg-light rounded"><h2 class="text-primary mb-0" id="totalSP">-</h2><small class="text-muted">Total Story Points</small></div></div>
+                                <div class="col-3"><div class="p-3 bg-light rounded"><h2 class="mb-0" id="totalDays">-</h2><small class="text-muted">Total Effort Days</small></div></div>
+                                <div class="col-3"><div class="p-3 bg-light rounded"><h2 class="mb-0" id="sprints">-</h2><small class="text-muted">Sprints</small></div></div>
+                                <div class="col-3"><div class="p-3 bg-light rounded"><h2 class="mb-0" id="tickets">-</h2><small class="text-muted">Tickets</small></div></div>
+                            </div>
+                            <div class="row"><div class="col-6"><strong>Confidence:</strong> <span id="confLevel" class="badge">-</span> (<span id="confPct">-</span>%)</div><div class="col-6"><strong>Est. Cost:</strong> <span id="cost">-</span> AED</div></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6"><div class="card shadow-sm mb-4"><div class="card-header"><h6 class="mb-0">Complexity Distribution</h6></div><div class="card-body" id="complexityDist"></div></div></div>
+                        <div class="col-md-6"><div class="card shadow-sm mb-4"><div class="card-header"><h6 class="mb-0">T-Shirt Distribution</h6></div><div class="card-body" id="tshirtDist"></div></div></div>
+                    </div>
+                    <div class="card shadow-sm mb-4"><div class="card-header"><h6 class="mb-0">Team Allocation</h6></div><div class="card-body" id="teamAlloc"></div></div>
+                    <div class="card shadow-sm mb-4"><div class="card-header"><h6 class="mb-0">Sprint Plan</h6></div><div class="card-body" id="sprintPlan"></div></div>
+                    <div class="card shadow-sm mb-4"><div class="card-header"><h6 class="mb-0">Ticket Details</h6></div><div class="card-body"><div class="table-responsive"><table class="table table-sm" id="ticketTable"><thead><tr><th>Ticket</th><th>Complexity</th><th>T-Shirt</th><th>SP</th><th>Days</th></tr></thead><tbody></tbody></table></div></div></div>
+                    <div class="card shadow-sm mb-4 border-danger"><div class="card-header bg-danger text-white"><h6 class="mb-0">Risks</h6></div><div class="card-body" id="risksSection"></div></div>
+                </div>
+                <div id="placeholder" class="text-center py-5 text-muted"><i class="bi bi-collection display-1"></i><p class="mt-3">Enter initiative details and click Estimate</p></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sampleData = [{"title":"TREX-1234: Add Excess Baggage Pricing API","description":"Implement REST API for excess baggage pricing with FLX integration. Spring Boot with Kafka events."},{"title":"TREX-1235: Fix Currency Bug","description":"Fix currency conversion for JPY"},{"title":"TREX-1236: MYB Dashboard","description":"Create dashboard with 3 tabs, flight details, passenger list. Integrate with booking API."}];
+        function loadSample() { document.getElementById('ticketsJson').value = JSON.stringify(sampleData, null, 2); }
+        document.getElementById('initiativeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const tickets = JSON.parse(document.getElementById('ticketsJson').value);
+                const response = await fetch('/api/estimate-initiative', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({tickets, initiative_name: document.getElementById('initName').value, sprint_velocity: parseInt(document.getElementById('velocity').value), team_size: parseInt(document.getElementById('teamSize').value)})
+                });
+                const data = await response.json();
+                displayResults(data);
+            } catch (error) { alert('Error: ' + error.message); }
+        });
+        function displayResults(data) {
+            document.getElementById('placeholder').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('totalSP').textContent = data.summary.total_story_points;
+            document.getElementById('totalDays').textContent = data.summary.total_effort_days;
+            document.getElementById('sprints').textContent = data.summary.estimated_sprints;
+            document.getElementById('tickets').textContent = data.summary.total_tickets;
+            document.getElementById('confLevel').textContent = data.summary.confidence_level;
+            document.getElementById('confPct').textContent = data.summary.average_confidence;
+            document.getElementById('cost').textContent = data.cost_estimate.total_aed.toLocaleString();
+            document.getElementById('complexityDist').innerHTML = '<div class="d-flex justify-content-around"><div class="text-center"><span class="badge complexity-L fs-4">' + data.complexity_breakdown.low + '</span><div class="small">Low</div></div><div class="text-center"><span class="badge complexity-M fs-4">' + data.complexity_breakdown.medium + '</span><div class="small">Medium</div></div><div class="text-center"><span class="badge complexity-H fs-4">' + data.complexity_breakdown.high + '</span><div class="small">High</div></div></div>';
+            let tshirtHtml = '<div class="d-flex justify-content-around">';
+            for (const [size, count] of Object.entries(data.tshirt_distribution)) { tshirtHtml += '<div class="text-center"><span class="badge bg-secondary fs-5">' + count + '</span><div class="small">' + size + '</div></div>'; }
+            document.getElementById('tshirtDist').innerHTML = tshirtHtml + '</div>';
+            let allocHtml = '<table class="table table-sm"><thead><tr><th>Role</th><th>%</th><th>Days</th><th>FTEs</th></tr></thead><tbody>';
+            data.team_allocations.forEach(a => { allocHtml += '<tr><td>' + a.role + '</td><td>' + a.percentage.toFixed(1) + '%</td><td>' + a.effort_days + '</td><td>' + a.ftes_required + '</td></tr>'; });
+            document.getElementById('teamAlloc').innerHTML = allocHtml + '</tbody></table>';
+            let sprintHtml = '<div class="row">';
+            data.sprint_plan.forEach(s => { sprintHtml += '<div class="col-md-4 mb-3"><div class="card"><div class="card-header bg-primary text-white">Sprint ' + s.sprint + ' <span class="badge bg-light text-dark float-end">' + s.story_points + ' SP</span></div><div class="card-body small"><ul class="mb-0">';
+                s.tickets.forEach(t => { sprintHtml += '<li>' + t.substring(0, 40) + (t.length > 40 ? '...' : '') + '</li>'; });
+                sprintHtml += '</ul></div></div></div>'; });
+            document.getElementById('sprintPlan').innerHTML = sprintHtml + '</div>';
+            const tbody = document.querySelector('#ticketTable tbody');
+            tbody.innerHTML = '';
+            data.tickets.forEach(t => { tbody.innerHTML += '<tr><td>' + t.jira.title.substring(0, 50) + '</td><td><span class="badge complexity-' + t.summary.overall_complexity + '">' + t.summary.overall_complexity + '</span></td><td>' + t.summary.tshirt_size + '</td><td>' + t.summary.recommended_story_points + '</td><td>' + t.summary.total_effort_days + '</td></tr>'; });
+            let risksHtml = '<ul class="mb-0">';
+            data.risks.overall_risks.forEach(r => { risksHtml += '<li>' + r + '</li>'; });
+            if (data.risks.high_risk_tickets.length) { risksHtml += '<li><strong>High-risk tickets:</strong> ' + data.risks.high_risk_tickets.join(', ').substring(0, 100) + '...</li>'; }
+            document.getElementById('risksSection').innerHTML = risksHtml + '</ul>';
+        }
+    </script>
+</body>
+</html>

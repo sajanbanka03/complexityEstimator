@@ -1,0 +1,818 @@
+﻿
+=== SHEET: Help ===
+Index	
+Help	
+Summary	
+This is a overview of the efforts involved in terms of days/cost (in AED). In this sheet, please enter the initiative details on left side. 	
+Scope	
+Add the exact scope of work based on the initiative, high level requirements, test strategy, deployment strategy. Also, Re-Use impact: Mention if you are using any re-usable component from your previous/similar projects. Also mention the % of effort you think will be saved due to the usage of this re-usable components	
+Initiative Decomposition	
+Split initiative into Releases -> Features - > Product/components and modules. With the concept of rolling wave planning, Release 1 should be detailed and accurate for this estimation exercise and future Releases (2, 3, …n), will be extrapolated.	
+Dev Complexity Definition	
+This is the agreed and standardized efforts for build/integration type of work: development & unit testing in Software Engineering.	
+Testing Complexity Definition	
+This is the agreed and standardized efforts feature wise testing automation test enablement, automation or manual testing, performance or regresson testing by Quality Engineering.	
+Vendor support Complexity Definition	
+This is the agreed and standardized efforts for each type of work type where heavy support to vendors devlivering solutions is expected: worshops, internal coordination, process alignment, supporting test phases, etc.	
+Software Components-Inventory, QA Inventory, Vendor Support Inventory	
+List down the modules in your project and assign the complexity to each module. In the comments column, provide the basis for assigning the criteria for each module. Also, a variance is allowed in case the standard efforts are not in line with the team's individual estimate. However, the comments is mandated for such line items.	
+Other costs	
+All other costs - like vendor (buy or integration), technology, infra, systems setup or overall software and quality engineering efforts to be captured here.	
+Assumptions & Risks	
+Assumptions:  Mention all the assumptions considered for arriving at this estimate. 	
+Risk & Mitigation: Identify the top risks along with the mitigation plans. Also please update this in the Risk register.	
+
+=== SHEET: Index ===
+EFFORT & COST AGILE ESTIMATION TEMPLATE 
+using
+COMPLEXITY BASED MEASUREMENT METHOD	Template Version v21
+(18 March 2026)	
+S No	Sheet	
+1	Help	
+2	Summary	
+3	Effort Summary	
+4	Scope	
+5	Initiative Decomposition	
+6	Development Complexity Definition	
+7	Software Components-Inventory	
+8	Testing Complexity Definition	
+9	QA Inventory	
+10	Vendor Support Complexity Definition	
+11	Vendor Support Inventory	
+12	Others costs	
+13	Assumptions & Risks	
+Document Revision History  	
+Version	Status	Update Comment	Updated By	
+<Approved>	
+<Reviewed>	
+<Draft>	
+Template Release notes	
+Version	Status	Release notes	Date	
+v18	Approved	Updated latest change in day rates as of 01 July 2025 (+3%)	17-Jul-25	
+v19	Under review	Separate provision for detailed Vendor support/tasks	28-Aug-25	
+v19	Approved	"	03-Sep-25	
+v20	Approved	Recharge rates updated for 26/27	05-Dec-25	
+v21	Approved	Corrected formula for Total Sprints calc and removed fixed duplicate Dev Complexity Definition codes	18-Mar-26	
+
+=== SHEET: Reference ===
+Conversions	ARTs	Estimate level	ART team construct (Standard)	 	                        -   	
+ART 01 - Commercial Planning, Revenue Management and SkyCargo	Gold	80%	100%	                        -   	
+Type	Factor	ART 02 - Airline Operations	Silver	50%	80%	Category	Effort Split	Blended cost / day	% of cost	FTE	
+Person Hours to Person Days	8.4	ART 03 - Attract to Customer	Bronze	30%	50%	Software Eng	60.67%	                   1,739.88 	55.27%	        6.00 	
+Person Days to Person Months	18	ART 04 - Airline Flight Shopping	Quality Eng	20.22%	                   1,845.97 	19.55%	        2.00 	
+Person Months to Person Years	12	ART 05 - Offer to Order Engines	Average number of Teams in an ART	6	Others	19.11%	                   2,517.12 	25.18%	        1.89 	
+ART 06 - dnata Cargo	Development & Testing time / Total available time	80%	Total	100%	                   1,909.85 	100%	        9.89 	
+Effort Per Annum for 1 FTE -  G9s+	201	ART 07 - Enterprise RMS	ART Leadership cost/day	                                               1,847 	
+Effort Per Annum for 1 FTE - G8s and below	213	ART 08 - Digital Enablement	ART Leadership cost %	8.43%	Team member 	FTE	Full time cost	Cost / day	FTE ratio	Effort Split	Cost	% in Invest	FTE Invest	
+ART 09 - Travel Self-Service	SRE, DBS, Perf, etc	                                               2,150 	Software Developer	6	                   1,739.88 	      10,439 	60.67%	                     -   	           -   	80%	4.8	
+Days in Sprint	10	ART 10 - Assisted Travel Service	HC Budget %age of SRE+DBA+Cyber+PE 	6%	Qualty Engineer	2	                   1,845.97 	        3,692 	20.22%	                     -   	           -   	80%	1.6	
+ART 11 - Customer Lifecycle Loyalty	Factor for  ARC+Cyber+Prod/Del( others)  over Dev+Test	0.24	Delivery	0.5	                   2,652.25 	        1,326 	5.06%	       -   	           -   	80%	0.4	
+ART 12 - People Experience 	Product Owner	0.5	                   2,652.25 	        1,326 	5.06%	       -   	           -   	80%	0.4	
+ART 13 - Finance & Facilities	Complexity Types	Architect	0.33	                   2,652.25 	           875 	3.34%	       -   	           -   	100%	0.33	
+ART 14 - Airport Operations	S	0%	50%	Cyber, DevOps & Automation	0.56	                   2,196.06 	        1,229 	5.66%	       -   	           -   	100%	0.5598	
+ART 15 - BI & Data	M	0%	50%	9.89	                        1,910 	      18,888 	100.00%	0.00	                        -   	8.0898	
+ART 16 - Digital Platform Services	L	0%	50%	 4,023,152 	
+ART 17 - Digital Workplace Experience	XL	0%	50%	
+ART 18 - Service Mgmt Centre 	ART Leadership team	
+ART 19 - CyberSecurity	Team member 	FTE	Full time cost	Invest %	Run %	Invest cost	Run cost	
+ART 20 - dnata Travel & Call Centres	Principal Software Engineer	1	                   1,739.88 	80%	20%	               1,392 	                      348 	
+ART 21 - Business Transformation	Principal Quality Engineer	1	                   1,845.97 	80%	20%	               1,477 	                      369 	
+ART 22 - Flight Ops and Service Delivery	Agile Delivery Manager	1	                   2,652.25 	80%	20%	               2,122 	                      530 	
+ART 23 - Customer Engagement	Technical Product Manager	1	                   2,652.25 	80%	20%	               2,122 	                      530 	
+ART 24 - CRIS Replacement	Principal Solutions Architect	1	                   2,652.25 	80%	20%	               2,122 	                      530 	
+ART 25 - Payment Services and Accounting	5.00	                   2,308.52 	Total	          9,234.07 	              2,308.52 	
+ART 26 - Customer - Brand and Products	Average	          1,846.81 	                 461.70 	
+T-shirt size extapolation	
+XS	                 1 	#DIV/0!	#DIV/0!	
+S	                 2 	#DIV/0!	#DIV/0!	
+M	                 3 	#DIV/0!	#DIV/0!	
+Capability	Daily Rate (01 Jul 25 - 30 Jun 26)	Variance %	Daily Rate (01 Jul 26 - 30 Jun 27)	L	                 4 	#DIV/0!	#DIV/0!	
+Architecture	2575.00	3.00%	2652.25	XL	                 5 	#DIV/0!	#DIV/0!	
+Cybersecurity	2132.10	3.00%	2196.06	Average	#DIV/0!	
+Delivery Practices & PMO	2575.00	3.00%	2652.25	
+DevOps & Automation	2132.10	3.00%	2196.06	
+Quality Engineering	1792.20	3.00%	1845.97	
+Software Engineering	1689.20	3.00%	1739.88	
+Technical Engineering	1689.20	3.00%	1739.88	
+Technical Product Management	2575.00	3.00%	2652.25	
+Vendor - Offsite (Coforge)	750.00	0.00%	750.00	
+Vendor - Offsite (TCS / TechM)	1910.00	0.00%	1910.00	
+
+=== SHEET: Effort Summary ===
+Index	Product Summary	
+Development (SWE)	1. Right click to Refresh data
+2. If needed, double click on the line item to expand to a new sheet for details	
+Row Labels	Sum of Complexity based	Sum of Complexity based / OR	Row Labels	Sum of Dev Effort with Variance (in person days)	
+(blank)	                                    -   	#N/A	0	0	
+Grand Total	                                    -   	#N/A	Grand Total	0	
+Testing (QA)	
+Row Labels	Sum of Test Effort with Variance (in person days)	
+Grand Total	
+Support to vendor (SWE)	
+Row Labels	Sum of Support Effort with Variance (in person days)	
+Grand Total	
+Row Labels	Sum of Support Effort with Variance (in person days)	
+
+=== SHEET: Summary ===
+Index	
+Summary	
+Update fields below	Add the validity period for this estimation to be true, expiry date, and maximum contigency to be put in overall costs	
+Initiative Name	Estimate for Release  - Complexity based	Validity	
+Initiative / JIRA ID (optional)	in person days	in AED	Sprints	Period	
+PPM / Confluence Link	Feature deliverables	                       -   	                          -   	             -   	Expiry date for this estimation	
+Business Units	Software Engineering (Development)	                                 -   	                                     -   	
+Primary Portfolio	Quality Assurance	                                 -   	                                     -   	Contingency	
+Supporting Portfolio(s)	Vendor Support	                                 -   	                                     -   	Maxmium Contigency (upto 10%)	
+Application(s)	Other Software Engineering efforts	                       -   	                          -   	             -   	
+Manager Product Delivery	Other Quality Engineering efforts	                       -   	                          -   	             -   	Confidence level	
+ARTs	Feature teams' other capabilities (Delivery, Product, Architecture)	                       -   	                          -   	Release 	
+Technical Project Manager	Overall Systems efforts	                       -   	                          -   	             -   	Confidence level	#DIV/0!	
+Agile Delivery Manager	ART Leadership cost	                          -   	Estimation Accuracy	#DIV/0!	
+Architecture	Total effort cost for Release 	0	Last release	
+Software Engineering	Confidence level	-	
+Quality Enginering	Last release - Complexity based	Estimation Accuracy	-	
+Feature deliverables	                       -   	                          -   	             -   	
+Software Engineering	                                 -   	                                     -   	
+Prepared By	Quality Engineering 	                                 -   	                                     -   	Team structure	
+Reviewed By	Vendor Support	                                 -   	                                     -   	Category	Ideal team construct Split	in person days	Team split for this estimation	
+Approved By	Last release - Extrapolated from T-shirt sizing	Software Engineering	60.67%	0.00	#DIV/0!	
+Feature deliverables	#DIV/0!	                          -   	#DIV/0!	Quality Engineering	20.22%	0.00	#DIV/0!	
+Estimation Release	Software Engineering	#DIV/0!	#DIV/0!	Others	19.11%	0.00	#DIV/0!	
+Quality Engineering 	#DIV/0!	#DIV/0!	
+Vendor Support	#DIV/0!	#DIV/0!	
+Other Software Engineering efforts	#DIV/0!	#DIV/0!	#DIV/0!	
+Other Quality Engineering efforts	#DIV/0!	#DIV/0!	#DIV/0!	
+Feature teams' other capabilities (Delivery, Product, Architecture)	#DIV/0!	#DIV/0!	
+Overall Systems efforts	#DIV/0!	#DIV/0!	#DIV/0!	
+ART Leadership cost	#DIV/0!	
+Total effort cost for Future Releases	#DIV/0!	
+Total effort cost	#DIV/0!	
+Vendor cost	0	
+Infrastructure cost	0	
+Technology cost	0	
+Total Initiative Cost	#DIV/0!	
+Estimation range for all waves	
+Cost range	#DIV/0!	
+
+=== SHEET: Scope ===
+Index	
+Scope	
+High level requirement	
+<Mention the basis for estimation. This include the past/historical data being referred, the points that are specific to this application or estimate etc.,>
+
+Link to scope document	
+Scope	
+Basis of estimation	
+<Mention the basis for estimation. This include the past/historical data being referred, the points that are specific to this application or estimate etc.,>
+Complexity based estimate
+
+https://confluence.emirates.com/display/LACE/Estimation+Guidelines+and+Techniques	
+Test strategy	
+Deployment strategy	
+Re-Use impact on Estimation 
+(if any re-usable components used)	
+1	
+
+=== SHEET: Initiative Decomposition ===
+Index	
+Initiative Decomposition	
+Initiative/Idea split into Releases & Features.    Supplement with text as needed.    You may choose to give a feature description.   Select the right level of pre-requsites available during estimation.   Estimate right Tshirt size.	
+Release	Delivery	Feature #	Product / Application	Module	Feature	Functional Description	Pre-requisites	Tshirt size of Complexity
+XS, S, M, L, XL	Complexity based / OR
+Extrapolated	Complexity based	ART	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+#N/A	                       -   	
+
+=== SHEET: Dev Complexity Definition ===
+Index	
+Development Complexity Definition	
+Reference sheet for development efforts based on category of development and complexity. This is a standard effort timeline (as agreed by Software Engineering - Product and Digital).
+
+Complexity scale
+Less than 3 man days  = Low
+3 to 5 man days = Medium
+6+ man days = High	
+Dev type	Code	Technology	Criteria	Basis	Complexity	Std Development Effort (in person days)	
+API	               1. Controller
+               2. DTO's
+               3. Format Validation
+               4. Transformations (Dynamic/Partner Attribute
+               5. Integration with any vendor API's
+               6. Writing Request / Response (DTO’s) 
+               7. Unit Test cases 
+               8. Postman Test 
+              9. Source Code (GIT Commit/Pull/Branching)
+             10. Code Reviews
+             11. Testing Error Cases 	
+AP1	API - Simple/basic	 L 	1.5	
+AP2	API - Medium	 M 	3	
+AP3	API - Complex	 M 	5	
+Application logic	
+AL1	Aplication logic - Very simple / microservice and simple logic	 L 	1	
+AL2	Aplication logic - Simple / microservice and complex logic	 L 	2	
+AL3	Aplication logic - Intermediate / microservice and impacts many processes & apps	 M 	3	
+AL4	Aplication logic - Advanced / monolith	 M 	5	
+AL5	Aplication logic - Very Complex - impacts multiple services / monolith	H	10	
+Application configuration	
+CF1	Basic configuration change	 L 	2	
+CF2	Complex configuration change	 M 	4	
+.ReactJS or AngularJS Screens	
+SC1	*View only screen with a single data table which is populated by a simple managed bean which is populated directly by a service call.
+*Screen which uses input UI components existing in the UI framework  with no logic in the managed bean to update the data repository	 L 	2	
+SC2	*Screen which uses 1-5  simple UI components which exists in the UI framework and simple logic in managed bean	 M 	4	
+SC3	*Screen which uses 1-2 complex components/functionalities in the UI framework and medium level of complexity in managed bean logic
+*Screen which has customization in one of the complex components along with other 2-3 simple UI components	H	6	
+SC4	*Screen which uses 3-5 complex components/functionalities  in UI framework and complex logic in managed bean	H	8	
+Integration	
+IN1	Simple	 M 	3	
+IN2	Intermediate	 M 	5	
+IN3	Complex	H	8	
+.NET Screens (Thick Client)	
+NC1	*View only screen with a single data table which is populated by a simple managed bean which is populated directly by a service call.
+*Screen which uses input UI components existing in the UI framework  with no logic in the managed bean to update the data repository	 M 	3.2	
+NC2	*Screen which uses 1-5  simple UI components which exists in the UI framework and simple logic in managed bean.	H	6.3	
+NC3	*Screen which uses 1-2 complex components/functionalities in the UI framework and medium level of complexity in managed bean logic
+*Screen which has customization in one of the complex components along with other 2-3 simple UI components	H	12	
+NC4	*Screen which uses 3-5 complex components/functionalities  in UI framework and complex logic in managed bean	H	23	
+.NET Screens (Web)	
+NW1	*View only screen with a single data table which is populated by a simple managed bean which is populated directly by a service call.
+*Screen which uses input UI components existing in the UI framework  with no logic in the managed bean to update the data repository	 M 	3	
+NW2	*Screen which uses 1-5  simple UI components which exists in the UI framework and simple logic in managed bean.	 M 	4	
+NW3	*Screen which uses 1-2 complex components/functionalities in the UI framework and medium level of complexity in managed bean logic
+*Screen which has customization in one of the complex components along with other 2-3 simple UI components	 M 	5	
+NW4	*Screen which uses 3-5 complex components/functionalities  in UI framework and complex logic in managed bean	H	6.25	
+.NET Server Side	
+NS1	*View only screen with a single data table which is populated by a simple managed bean which is populated directly by a service call.
+*Screen which uses input UI components existing in the UI framework  with no logic in the managed bean to update the data repository	 L 	0.75	
+NS2	*Screen which uses 1-5  simple UI components which exists in the UI framework and simple logic in managed bean.	 L 	1.25	
+NS3	*Screen which uses 1-2 complex components/functionalities in the UI framework and medium level of complexity in managed bean logic
+*Screen which has customization in one of the complex components along with other 2-3 simple UI components	L	2.25	
+NS4	*Screen which uses 3-5 complex components/functionalities  in UI framework and complex logic in managed bean	 M 	4	
+Java Screens (Thick Client)	
+JC1	*View only screen with a single data table which is populated by a simple managed bean which is populated directly by a service call.
+*Screen which uses input UI components existing in the UI framework  with no logic in the managed bean to update the data repository	 M 	3.2	
+JC2	Screen which uses 1-5  simple UI components which exists in the UI framework and simple logic in managed bean.	H	6.3	
+JC3	*Screen which uses 1-2 complex components/functionalities in the UI framework and medium level of complexity in managed bean logic
+*Screen which has customization in one of the complex components along with other 2-3 simple UI components	H	12	
+JC4	Screen which uses 3-5 complex components/functionalities  in UI framework and complex logic in managed bean	H	23	
+Java Screen (Web)	
+WC1	*View only screen with a single data table which is populated by a simple managed bean which is populated directly by a service call.
+*Screen which uses input UI components existing in the UI framework  with no logic in the managed bean to update the data repository	 L 	0.7	
+WC2	*Screen which uses 1-5  simple UI components which exists in the UI framework and simple logic in managed bean.	 L 	1.3	
+WC3	*Screen which uses 1-2 complex components/functionalities in the UI framework and medium level of complexity in managed bean logic
+*Screen which has customization in one of the complex components along with other 2-3 simple UI components	 M 	2.75	
+WC4	*Screen which uses 3-5 complex components/functionalities  in UI framework and complex logic in managed bean	 M 	4	
+WC5	*Screen which uses 3-5 complex components/functionalities  in UI framework and complex logic in managed bean	H	10	
+Java Screen (Server)	
+JSC1	A server side implementation with 1-2 read only business implementation, 1- 2 simple business validations and Persistence implementations	 L 	0.75	
+JSC2	A server side implementation with 1-5 (CRUD) business implementation, 1-5 business validations and Persistence implementations	 L 	1.25	
+JSC3	A server side implementation with 5-10 business implementation, 5-10 business validations and Persistence implementations	L	2.25	
+JSC4	A server side implementation with 15-20 business implementation, 15-20 business validations and Persistence implementations	 M 	4	
+JSC5	A server side implementation with 15-20 business implementation, 15-20 business validations with third party integrations	H	10	
+
+=== SHEET: Software Components-Inventory ===
+Index	
+Software components - Inventory	Efforts	
+Total Dev Effort (in PDs)	0.00	                      -   	
+#	Release	Delivery	Feature	Product / Application	Module / Program / Component	Feature	Description	ART	Development Complexity Definition Code	Complexity	Standard Dev Effort (person days)	Variance	Dev Effort with Variance (in person days)	Dev Cost	Comments	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+#N/A	#N/A	#N/A	0%	0	0	                      -   	
+
+=== SHEET: Testing Complexity Definition ===
+Index	
+Testing Complexity Definition	
+Reference sheet for development efforts based on category of development and complexity. This is a standard effort timeline (as agreed by Quality Engineering).
+
+Complexity scale
+Less than 3 man days = Low
+3 to 5 man days = Medium
+6+ man days = High	
+Test type	Code	Technology	Criteria	Basis	Complexity	Std Effort (in person days)	QE Remarks	
+API	               1. Schema analysis
+               2. Scope identification (Functional / Non-Functional) based on Test strategy / approach
+               3. Field Validation logics
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5. Contract / Component level test scope (Functional / Non-Functional)
+               6. Test data & environment preps, validation & integrity check (Functional / Non-Functional)
+               7. Version test scope / backward compatability (if any)
+               8. TC Prioritization Test automation design / development  (Functional / Non-Functional)
+              9. Unit Test of automation code 
+             10. Test management (qMetry) 
+             11. Reporting and dasbboard 
+             12. Update / optimize application regression suite for the API
+             13. Test scenario review & traceability setup for requirement	
+AP1	API - Basic	L	1	
+AP2	API - Simple	L	2	
+AP3	API - Medium	M	3	
+AP4	API - Complex	M	5	
+UI 	               1.UI wireframe, specs, UX analysis, test isolation analysis 
+               2. Scope identification (Functional / Non-Functional) based on Test strategy / approach
+               3. XPath related html validation logics
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5. Contract / Component level test scope (Functional / Non-Functional / Accessiblity / Content / User Experience)
+               6. Test data & environment preps, validation & integrity check (Functional / Non-Functional)
+               7. Version test scope / backward compatability (if any)
+               8. TC Prioritization Test automation design / development  (Functional / Non-Functional)
+              9. Unit Test of automation code 
+             10. Test management (qMetry) 
+             11. Reporting and dasbboard 
+             12. Update / optimize application regression suite for the UI 
+             13. Test scenario review & traceability setup for requirement
+             14. Localization, language test (if any)	From Sanam V: In the critera, another task  should be added for Stabilizing UI tests, fixing script issues to make the UI test go green. More often than not, it is not the test development that takes time, but making the tests robust and reliable is crucial & most time consuming. 
+
+From Sanam V : The above task is an  activity for continuous monitoring the stability & maintaining automation  tests. This needs to be captured as an explicit activity . 
+
+From Sanam V: Line item for manual testing also should be explicitly mentioned
+
+	
+UI1	UI  - Basic (Within 1 Screen elements with UI components )	L	1.5	
+UI2	UI - Simple (1 Screen with UI components )	L	2	
+UI3	UI - Medium (2 - 3 Screens & only UI Flow	M	3	
+UI4	UI - Complex (Multiple Screens & test isolation) 	H	8	
+Hybrid (UI + API) - Integration / Vendor Production Integrations	               1.UI wireframe, specs, UX analysis, test isolation analysis 
+               2. Scope identification (Functional / Non-Functional) based on Test strategy / approach
+               3. XPath related html validation logics
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5. Contract / Component level test scope (Functional / Non-Functional / Accessiblity / Content / User Experience)
+               6. Test data & environment preps, validation & integrity check (Functional / Non-Functional)
+               7. Version test scope / backward compatability (if any)
+               8. TC Prioritization Test automation design / development  (Functional / Non-Functional)
+              9. Unit Test of automation code 
+             10. Test management (qMetry) 
+             11. Reporting and dasbboard 
+             12. Update / optimize application regression suite for the UI & API
+             13. Test scenario review & traceability setup for requirement
+             14. Localization, language test (if any)	Same comment as above	
+HD1	Basic	M	2.5	
+HD2	Simple	M	5	
+HD3	Medium	H	8	
+HD4	Complex	H	13	
+Thick Client - UI Testing	               1.UI elements, specs, UI layer to DB validation analysis
+               2. Scope identification (Functional / Non-Functional) based on Test strategy / approach
+               3. Test design to perform actions such as clicking buttons, entering text into fields, selecting items from lists, and verifying UI elements.
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5.  Object repository identification / management in UFT/ Thick client tool to store information about test objects.
+               6. Design / management of Object recognition features to ensure reliable identification of UI elements across different screens and environment. 
+               7. Test data & environment preps, validation & integrity check (Functional / Non-Functional)
+               8. Version test scope / backward compatability (if any)
+               9. TC Prioritization Test automation design / development  (Functional / Non-Functional)
+              10. Unit Test of automation code 
+             11. Test management (qMetry) 
+             12. Reporting and dasbboard 
+             13. Update / optimize application regression suite for the Thick Client UI
+             14. Test scenario review & traceability setup for requirement
+             15. Compatability Test activity for different Os (if required)	
+TH1	Basic	M	2.5	
+TH2	Simple	M	5	
+TH3	Medium	H	8	
+TH4	Complex	H	13	
+Mainframe Testing (ALCS / TPF Testing)	               1.UI elements, specs, UI layer to DB validation analysis
+               2. Scope identification (Functional / Non-Functional) based on Test strategy / approach
+               3. Test design to perform actions such as clicking buttons, entering text into fields, selecting items from lists, and verifying UI elements.
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5.  Object repository identification / management in UFT/ Thick client tool to store information about test objects.
+               6. Design / management of Object recognition features to ensure reliable identification of UI elements across different screens and environment. 
+               7. Test data & environment preps, validation & integrity check (Functional / Non-Functional)
+               8. Version test scope / backward compatability (if any)
+               9. TC Prioritization Test automation design / development  (Functional / Non-Functional)
+              10. Unit Test of automation code 
+             11. Test management (qMetry) 
+             12. Reporting and dasbboard 
+             13. Update / optimize application regression suite for the Thick Client UI
+             14. Test scenario review & traceability setup for requirement
+             15. Compatability Test activity for different Os (if required)	
+MF1	Basic	L	1	
+MF2	Simple	L	1.5	
+MF3	Medium	M	3	
+MF4	Complex	M	5	
+Database Testing (PLSQL based , data migration validation etc) 	               1. Analysis of PL/SQL Components
+               2. Scope identification (Functional / Non-Functional) based on test strategy and approach for PL/SQL testing.
+               3. Scoping the data processing, validation, and manipulation
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5. Identify necessary database instances, schemas, and configurations
+               6. Test data & environment preps, validation & integrity check (Functional / Non-Functional)
+               7. Version test scope / backward compatability (if any)
+               8. TC Prioritization Test automation design / development  (Functional / Non-Functional)
+              9. Unit Test of automation code / PL/SQL Query testing. 
+             10. Test management (qMetry) 
+             11. Reporting and dasbboard 
+             12. Update / optimize application regression suite PL/SQL (If required)
+             13. Test scenario review & traceability setup for requirement	
+DB1	Basic	L	1.5	
+DB2	Simple	L	2	
+DB3	Medium	M	3	
+DB4	Complex	H	8	
+Interactive Voice Response Testing	               1.  IVR system analysis
+               2. Requirement identification  functional and non-functional requirements related to call flows, voice prompts, menu options, and integration with backend systems
+               3. Scope of testing, including which IVR features, call flows, and scenarios to test.
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5. Configure IVR systems, telephony infrastructure, and voice response platforms.
+               6. Test data and environment includes telephony simulators or virtual phone lines for automated testing and non-functional testing flows 
+               7. Call flow logic testing of the IVR system to ensure that callers are routed correctly
+               8. Validation activities related to IVR system responds appropriately to user inputs and prompts
+               9.  Testing of accuracy and clarity of voice prompts used in the IVR
+             10. Backend IVR system test validation. 
+             10. Peak Performance validation test apart from standard NFR 
+             11. Test management (qMetry) 
+             12. Reporting and dasbboard 
+             13. Update / optimize application regression suite for theIVR System. 
+             14. Test scenario review & traceability setup for requirement	
+IVR1	Basic	L	1	
+IVR2	Simple	L	1.5	
+IVR3	Medium	M	3	
+IVR4	Complex	M	5	
+Mobile App testing	               1. App screen / requirement
+               2.scope of testing, including which app features, platforms, and devices to test.
+               3. Identify the testing tools, environments, and resources needed. 
+               4. Identify User interactions, features, performance, and security.
+               5. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5. Configure mobile device emulators/simulators/saucelabs design and physical devices for testing)
+               6. Test data & environment preps, validation & integrity check (Functional / Non-Functional)
+               7. Version test scope / backward compatability (if any)
+               8. TC Prioritization Test automation design / development  (Functional / Non-Functional)
+              9. Unit Test of automation code 
+             10. Test management (qMetry) 
+             11. Reporting and dasbboard 
+             12. Update / optimize application regression suite for the app
+             13. Test scenario review & traceability setup for requirement
+             14. Installation process testing for any errors or conflicts
+             15. Test interaction activity between the mobile app and backend services or APIs.	
+MB1	Basic	L	2	
+MB2	Simple	M	2.5	
+MB3	Medium	M	5	
+MB4	Complex	H	8.5	
+Infrastructure Layer / Deployment / DevOps Layer / Dry Run / Implementation run Testing	               1. Analysis for infrastructure layer, DevOps processes, implementation dry run, and deployment 
+               2. Requirement identification  functional and non-functional requirements related to infrastructure setup, configuration, automation, and deployment processes.
+               3. Scope of testing, including infrastructure components, deployment pipelines, and deployment environments to test
+               4. Test scenario / cases design (Functional / Non-Functional / Interface / Integration)
+               5. infrastructure setup and configuration testing.t est high availability, scalability, performance, security, and compliance of the infrastructure.
+               6. Validation testing for disaster recovery and backup processes to ensure business continuity.
+               7. Validate disaster recovery and backup processes to ensure business continuity
+               8. Test network connectivity, communication, and monitoring mechanisms to ensure seamless operation of the infrastructure.
+               9. Dry run of the implementation process, rollback activities to validate deployment procedures and configurations.
+             10. Data exchange, communication protocols, and compatibility between integrated systems.
+             11. Validation of  deployment times, resource utilization, and system performance during peak loads and stress conditions along with standard Chaos / NFR Test
+             12. Test Monitoring and dashboard 
+             13. Documentation for infrastructure configurations, deployment procedures, and troubleshooting guides	
+IL1	Basic	L	2	
+IL2	Simple	M	3	
+IL3	Medium	M	5	
+IL4	Complex	H	8	
+Accessibility Testing	               1. Analysis &  Review accessibility requirements such as WCAG (Web Content Accessibility Guidelines) or relevant standards.
+               2. Scope identification of accessibility features and functionalities required by the application
+               3. Audit of the application's user interface, content, and interactions and identification of missing alt text, insufficient color contrast, and keyboard navigation problems.
+               4. Test scenario / cases design
+               5. Screen Reader Test 
+               6. Keyboard navigation test
+               7. Color contrast test
+               8. Alt Text Test
+              9. Form field accessiblity test
+             10. Focus management test 
+             11. Semantic markup test  
+             12. Responsive design test 
+             13. Integration for 3rd party and regression test suite updates 
+             14. Usability test for the overall customer journeys 
+             15. accessibility compliance reports documenting test results, qMetry management and dashboards 	Rohan K: Is it worth adding tasks for support during any IT accessibility audits? Also, what if a new version of WCAG requirements is published and we are required to update our tests against new requirements - should we add refactoring tasks?	
+AT1	Basic	L	1	
+AT2	Simple	L	2	
+AT3	Medium	M	3	
+AT4	Complex	M	5	
+Security Layer Testing	To be designed by Cyber Team based on Threat modeling, Security Architecture, vulnerability assessment, Authorization & firewalls, data inputs & security test, Session Managegments Cross-site scripting test, Security headers specific test, File sharing protocols etc. 	Rohan K: I am aware of the cyber team conducting VAPT. What if the QE start enhancing UI tests with ZAP OWASP security checks also as part of Shift Left? or should this activity be fully owned by Cyber.	
+ST1	Basic	L	2	
+ST2	Simple	M	3	
+ST3	Medium	M	5	
+
+=== SHEET: QA Inventory ===
+Index	
+Test Components Inventory	Efforts	
+Total Test Effort (in PDs)	0.00	                      -   	
+#	Release	Delivery	Feature	Product / Application	Feature	Description	ART	Testing Complexity Definition Code	Complexity	Standard Test Effort (person days)	Variance	Test Effort with Variance (in person days)	Test Cost	Comments	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	0	0	                      -   	
+
+=== SHEET: VendorSup Complexity Definition ===
+Index	
+Vendor support Complexity Definition	
+Reference sheet for development efforts based on category & complexity. This is a standard effort timeline (as agreed by Software Engineering).
+
+Complexity scale
+Less than 3 man days = Low
+3 to 5 man days = Medium
+6+ man days = High	
+Support type	Code	Type	Description	Complexity	Std Support Effort (in person days)	
+Vendor Based	
+ACC1	Access Management	Access provisioning	3	M	
+INF1	Infrastructure and Environment setups (Vendor)	Infrastructure support - Simple	3	M	
+INF2	Infrastructure and Environment setups (Vendor)	Infrastructure support - Hybrid	5	M	
+INF3	Infrastructure and Environment setups (Vendor)	Infrastructure support = Complex	8	H	
+INF4	Infrastructure and Environment setups (Vendor)	Infrastructure support - Hybrid + Complex	10	H	
+PROC1	Internal process alignment	Align internal processes & procedures - Light	5	M	
+PROC2	Internal process alignment	Align internal processes & procedures - Heavy	8	H	
+INT1	Internal technical coordination	Coordination efforts	3	M	
+LOG1	Logging	Standard logging	8	H	
+OBS1	Obervability	Enable/support monitoring and observabliity capability	8	H	
+SUP1	Support for Vendor Testing (External)	Provide support for our applications to vendors	2	L	
+SIT1	System & Integration Testing (SIT) Support (Internal)	Support during internal SIT	5	M	
+SIT2	System & Integration Testing (SIT) Support (Internal)	Support during internal SIT	8	H	
+PERF1	Performance Testing Support (Vendor)	Support during PT	3	M	
+TRNG1	Training	Training provided by vendor for our staff - 1 day duration	1	L	
+TRNG2	Training	Training provided by vendor for our staff - 2 days duration	2	L	
+TRNG3	Training	Training provided by vendor for our staff - 3 days duration	3	M	
+TRNG4	Training	Training provided by vendor for our staff - 4 days duration	4	M	
+TRNG5	Training	Training provided by vendor for our staff - 5 days duration	5	M	
+TRNG6	Training	Training provided by vendor for our staff - 6 days duration	6	M	
+TRNG7	Training	Training provided by vendor for our staff - 7 days duration	7	H	
+TRNG8	Training	Training provided by vendor for our staff - 8 days duration	8	H	
+TRNG9	Training	Training provided by vendor for our staff - 9 days duration	9	H	
+TRNG10	Training	Training provided by vendor for our staff - 10 days duration	10	H	
+UAT1	User Acceptance Testing (UAT) Support (Internal)	Support during internal UAT	2	L	
+UAT2	User Acceptance Testing (UAT) Support (Internal)	Support during internal UAT	5	M	
+UAT3	User Acceptance Testing (UAT) Support (Internal)	Support during internal UAT	8	H	
+VAPT1	VAPT Support	Support during internal VAPT	2	L	
+COOR1	Vendor Coordination	Coordinate with vendor	2	L	
+COOR2	Vendor Coordination	Coordinate with vendor	3	M	
+COOR3	Vendor Coordination	Coordinate with vendor	5	M	
+COOR4	Vendor Coordination	Coordinate with vendor	8	H	
+WORK1	Vendor workshops	Workshops / meetings / discussions	2	L	
+WORK2	Vendor workshops	Workshops / meetings / discussions	3	M	
+WORK3	Vendor workshops	Workshops / meetings / discussions	8	H	
+WORK4	Vendor workshops	Workshops / meetings / discussions	10	H	
+Not applicable	0	
+
+=== SHEET: Vendor Support Inventory ===
+Index	
+Vendor support Inventory	Efforts	
+Total Support Effort (in PDs)	0.00	                      -   	
+#	Release	Delivery	Feature	Product / Application	Feature	Description	ART	Vendor support Complexity Definition Code	Vendor support Type	Complexity	Standard Support Effort (person days)	Variance	Support Effort with Variance (in person days)	Support Cost	Comments	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+#N/A	#N/A	#N/A	#N/A	0	0	                      -   	
+
+=== SHEET: Other costs ===
+Index	
+Vendor (buy) estimation	Software Engineering Inventory apart from features	Quality Engineering Inventory apart from features	
+Update any vendor costs that needs to be taken into consideration	Update % allocation for other activities where software engineering efforts would be needed	Update % allocation for other activities where quality engineering efforts would be needed	
+Vendor costs	Cost (in AED)	Description	% allocation	Efforts	Costs	Description	% allocation	Efforts	Costs	
+Vendor Implementation	Design / Analysis	Test Planning and Analysis	
+Vendor Consultancy	Design approach	0%	                   -   	                   -   	Testing Strategy & Approach 	0%	                   -   	                   -   	
+Vendor Travel	Technical design	0%	                   -   	                   -   	Testing Requirements Analysis	0%	                   -   	                   -   	
+Vendor Licenses 	Reverse Engineering	0%	                   -   	                   -   	Testing Capacity Planning	0%	                   -   	                   -   	
+Vendor Subscription cost (Opex)	Deployment Planning	Test Design & Set up 	
+Total Cost (Vendor)	                  -   	Deployment strategy	0%	                   -   	                   -   	Test Case Design 	0%	                   -   	                   -   	
+Release strategy	0%	                   -   	                   -   	Test Scenario Design 	0%	                   -   	                   -   	
+Infrastructure & New Technology estimation	Testing support	Test Implementation 	0%	                   -   	                   -   	
+Update any costs that would be incurred for new infrastructure or technology	Vulnerabiliy Assesment & Penetration Testing	0%	                   -   	                   -   	Test Data management	0%	                   -   	                   -   	
+Infrastructure costs	Cost (in AED)	System Integration Testing	0%	                   -   	                   -   	Test Environment Set up and support	0%	                   -   	                   -   	
+Infrastructure cost	User Acceptance Testing Support	0%	                   -   	                   -   	Test Cases Execution & Reporting	
+End user devices	Performance and Observability 	Functional Testing Execution 	0%	                   -   	                   -   	
+.	Monitoring & Observability Set Up 	0%	                   -   	                   -   	Defect Reporting and Triage 	0%	                   -   	                   -   	
+.	Performance testing support	0%	                   -   	                   -   	Regression testing 	0%	                   -   	                   -   	
+.	Deployment 	Test Results Analysis	0%	                   -   	                   -   	
+.	Pre implementation planning	0%	                   -   	                   -   	User Testing & Feedback Analysis	0%	                   -   	                   -   	
+Total Cost (Infrastructure)	                  -   	Deployment RFC Coordination	0%	                   -   	                   -   	Non functional Testing Execution 	0%	                   -   	                   -   	
+Deployment Coordination	0%	                   -   	                   -   	Performance	
+New Technology costs	Cost (in AED)	Technical Support	0%	                   -   	                   -   	Performance Optimisation & Tuning 	0%	                   -   	                   -   	
+New technology procurement	Post Implementation / Hypercare	0%	                   -   	                   -   	Modernisation & Automation 	
+.	Total (Manpower)	0%	                  -   	                  -   	Observability Automation 	0%	                   -   	                   -   	
+.	Test Automation 	0%	                   -   	                   -   	
+Total Cost (New Technology)	                  -   	Systems Inventory	Total (Manpower)	0%	                  -   	                  -   	
+Update any efforts in mandays that would be required for Systems tasks	
+Description	Efforts	Costs	
+CI/CD efforts	                   -   	Vendor Support apart from features	
+<Any other specific activity 2>	                   -   	Update % allocation for other activities where vendor support related efforts would be needed	
+<Any other specific activity 3>	                   -   	Description	% allocation	Efforts	Costs	
+<Any other specific activity 4>	                   -   	Deployment 	
+<Any other specific activity 5>	Pre implementation planning	0%	                   -   	                   -   	
+Deployment RFC Coordination	0%	                   -   	                   -   	
+Deployment Coordination	0%	                   -   	                   -   	
+Total (Manpower)	                  -   	                  -   	Technical Support	0%	                   -   	                   -   	
+Post Implementation / Hypercare	0%	                   -   	                   -   	
+Total (Manpower)	0%	                  -   	                  -   	
+
+=== SHEET: Assumptions & Risks ===
+Index	
+Assumptions & Risks	
+Assumptions	
+#	Criticality	Description	
+1	
+2	
+3	
+Risks
+(Identify the top risks along with the mitigation plans)	
+Risk Statement	Likelihood	Owner	Mitigation Plan	
+
